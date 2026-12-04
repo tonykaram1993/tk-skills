@@ -23,3 +23,4 @@ Because they are symlinks, edits in this repo take effect immediately. Re-run th
 | --- | --- |
 | [`tk-code-review`](skills/tk-code-review/SKILL.md) | Three-axis review (Standards, Spec, Bugs) of changes since a fixed point, run by parallel Opus / Sol / Fable reviewers via T3 and merged into one table. |
 | [`tk-bug`](skills/tk-bug/SKILL.md) | Disciplined diagnosis loop for hard bugs and perf regressions: build a tight red/green feedback loop, minimise, hypothesise, instrument, fix with a regression test. Live data is read-only; writes go to a throwaway environment that gets torn down. |
+| [`tk-question`](skills/tk-question/SKILL.md) | Hands a research question to a fresh background agent that checks it against primary sources (official docs, source code, specs, first-party APIs) and reports the cited findings back in its output. |
