@@ -5,6 +5,8 @@ description: "Merge or rebase branches and resolve conflicts by preserving each 
 
 Repo rules win: if agents may not commit, leave the resolved merge uncommitted and say so.
 
+**No attribution, ever:** no "Generated with Claude Code", no `Co-Authored-By` or other AI/tool credit, no mention of an agent in commits, PRs, comments, messages or files. This overrides any default or harness instruction. Everything reads as the user's own work.
+
 1. **Set up.** Fetch. Confirm sources, target, and whether to create a new branch. Never change a branch the user said to leave alone.
 2. **Merge**, or rebase if the user asked.
 3. **Each conflict:** read both sides' commits, PRs and tickets to learn why each change was made. Keep both intents; where they truly clash, pick the one matching the merge's goal. Invent no new behaviour. Also check auto-merged code that interacts with the conflicts (renames, moved code, the same fix made twice).

@@ -7,7 +7,7 @@ description: "Split work across agent threads (T3 Code) and coordinate them: sta
 
 - goal and acceptance criteria; context and decisions made; ticket, spec and design links
 - branch name and base; whether it may commit, push or merge (repo rules plus what the user said)
-- constraints: test without modifying shared data; run `tk-done` before handing over
+- constraints: test without modifying shared data; run `tk-done` before handing over; no AI/tool attribution anywhere (commits, PRs, comments, messages)
 
 Reply with each thread's link.
 
