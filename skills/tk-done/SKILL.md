@@ -16,4 +16,4 @@ Repo rules win. Do these in order; don't hand over until all pass.
    - a few real records/URLs the user can check themselves
    - open questions and TODOs added
 
-Then deliver with `tk-ship`.
+Then deliver with `tk-ship-no-merge`, or `tk-ship-merge` only if the user explicitly asked to merge.

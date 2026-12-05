@@ -14,4 +14,4 @@ description: "Update dependencies to their latest versions and remove known vuln
 
    Then totals fixed per severity, anything remaining and why, and deploy settings the user must change.
 
-Then `tk-done` and `tk-ship`.
+Then `tk-done` and `tk-ship-no-merge`.

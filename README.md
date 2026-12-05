@@ -25,7 +25,8 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree.
 | --- | --- |
 | [`tk-grill`](skills/tk-grill/SKILL.md) | Ticket/spec → numbered decision rounds with recommendations → confirmed plan. |
 | [`tk-done`](skills/tk-done/SKILL.md) | Finish gate: checks, real testing, cold review loop, media last, short report. |
-| [`tk-ship`](skills/tk-ship/SKILL.md) | Branch, commit, push, PR, CI, merge, cleanup; or commit message + PR text when the repo forbids agent commits. |
+| [`tk-ship-no-merge`](skills/tk-ship-no-merge/SKILL.md) | Branch, commit, push, PR, green CI; never merges. Commit message + PR text when the repo forbids agent commits. |
+| [`tk-ship-merge`](skills/tk-ship-merge/SKILL.md) | Only on the user's explicit ask: ship, then merge and clean up branch, worktree and thread. |
 | [`tk-review`](skills/tk-review/SKILL.md) | Two-model review of a PR/MR or branch; blockers and worthwhile calls only; posts comment and label; re-review mode. |
 | [`tk-bug`](skills/tk-bug/SKILL.md) | Reproduce, prove the root cause across layers, explain plainly, fix on approval with a regression test. |
 | [`tk-message`](skills/tk-message/SKILL.md) | Copy-ready text: PR description, commit message, PO reply, team handoff, fix list, QA steps, agent handoff. |
