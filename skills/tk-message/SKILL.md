@@ -21,7 +21,7 @@ Plain English, short, no jargon the reader won't know, no preamble. Every fact c
   ## How to test
   1. <step> → <expected result>
   ## Notes
-  <anything the reviewer should know>
+  <what the reviewer should know: deploy/risk (migrations, env vars, breaking changes, depends on another PR or back end), follow-ups and TODOs left>
   ```
   The title carries every ticket key the PR delivers (`tk-ship` naming), whatever the template. Ask for spec or design links that likely exist but you don't have; drop Specs, Design and Screenshots when there is none. How to test uses real sample records where it helps. To update an existing description, write only the new part.
 - **Commit message.** One imperative line. "Combined" means it covers all uncommitted changes.
