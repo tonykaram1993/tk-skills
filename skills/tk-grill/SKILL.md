@@ -15,4 +15,4 @@ Repo rules (AGENTS.md / CLAUDE.md) win over this skill.
    State obvious answers as assumptions instead of asking. Name tickets as `KEY-123 (title)`, never the bare key.
 4. **Answers come terse** ("1. a 2. ok 3. b"). "ok"/"agree" accepts the recommendation. If an answer is unclear or asks to explain, re-explain that point in plainer words with an example before moving on.
 5. Only work blocked outside the user's control (back end not ready, flag missing) becomes a TODO entry, saying what and why. Everything else gets decided now.
-6. **Finish** with a summary: scope, decisions, assumptions, TODOs, and branch (named after the keys of the tasks it covers, not the parent story, unless repo rules say otherwise). Wait for "go". After implementing, run `tk-done`.
+6. **Finish** with a summary: scope, decisions, assumptions, TODOs, and branch name (per `tk-ship` naming). Wait for "go". After implementing, run `tk-done`.
