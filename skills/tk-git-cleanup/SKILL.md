@@ -1,5 +1,5 @@
 ---
-name: tk-tidy
+name: tk-git-cleanup
 description: "Audit local git branches and worktrees against the remote and clean up the ones that are merged or gone. Use for 'which branches are merged', 'clean up branches/worktrees'."
 ---
 
