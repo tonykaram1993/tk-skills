@@ -1,0 +1,19 @@
+---
+name: tk-bug
+description: "Diagnose a bug from a ticket, screenshot, log or description: reproduce it, prove the root cause, explain it plainly, fix only on approval. Use for 'why is this happening', bug tickets, validating bug claims, and failing, flaky or CI-only tests."
+---
+
+Repo rules win. Live, shared and deployed data are read-only unless the user says the database is disposable.
+
+1. **Understand the claim.** Read the ticket, comments, screenshots and logs. Check the claim against the spec first: it may be expected behaviour.
+2. **Reproduce it** in the running app, a failing test, a script or the CI output. For flaky or CI-only failures, compare environments: OS, speed, timezone, parallelism, test order.
+3. **Prove the root cause.** Trace every layer involved: front end, back end, database, config. Read the other side's code when it's available locally. Confirm by changing one thing and watching the result. A plausible story isn't enough: validate twice.
+4. **Report**, short and plain:
+   - cause in one paragraph, with file:line
+   - fix options and a recommendation; whether another team must act
+   - what changes for users once fixed, and a scenario the user can test themselves
+
+   Stop here unless the user already asked for the fix.
+5. **Fix** on go: the smallest change that removes the cause, plus a regression test. Re-run the reproduction, show before/after when visible, then `tk-done`.
+
+If another team must act, offer a handoff (`tk-message`).
