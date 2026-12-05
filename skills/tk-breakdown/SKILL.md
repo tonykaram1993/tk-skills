@@ -1,6 +1,6 @@
 ---
 name: tk-breakdown
-description: "Break an epic or user story into front-end and back-end tasks with story-point estimates, total existing estimates, or report the status of the user's tickets. Use for poker planning prep, task creation, 'estimate this epic', sprint status."
+description: "Break an epic or user story into front-end and back-end tasks with story-point estimates, or total existing estimates. Use for poker planning prep, task creation, 'estimate this epic'. For the status of assigned tasks use tk-tasks."
 ---
 
 Read-only on the tracker: never create or edit tickets unless asked.
@@ -16,5 +16,4 @@ Read-only on the tracker: never create or edit tickets unless asked.
    ```
    Questions that would change the scope go last, high-impact ones only.
 
-- **Existing tickets:** sum their estimates per story and side in the same table.
-- **Status:** list the user's assigned tickets as done / in progress / not started.
+**Existing tickets:** sum their estimates per story and side in the same table.

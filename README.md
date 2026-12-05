@@ -32,7 +32,8 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree.
 | [`tk-merge`](skills/tk-merge/SKILL.md) | Merge/rebase/combine branches, resolving conflicts by intent; table of every resolution. |
 | [`tk-ideas`](skills/tk-ideas/SKILL.md) | Ranked, numbered ideas/risks list; deep dive on a point; spawn a point into a new thread. |
 | [`tk-agents-md`](skills/tk-agents-md/SKILL.md) | Learn rules from a thread, add a rule, slim AGENTS.md without losing rules, or port it to another repo. |
-| [`tk-breakdown`](skills/tk-breakdown/SKILL.md) | Epic → FE/BE task tree with story points and totals; estimate sums; ticket status. |
+| [`tk-breakdown`](skills/tk-breakdown/SKILL.md) | Epic → FE/BE task tree with story points and totals; estimate sums. |
+| [`tk-tasks`](skills/tk-tasks/SKILL.md) | My assigned tasks by status with story-point totals, and whether each unstarted task is blocked or ready. |
 | [`tk-deps`](skills/tk-deps/SKILL.md) | Upgrade all dependencies, research breaking changes, test, report vulnerabilities fixed by severity. |
 | [`tk-tidy`](skills/tk-tidy/SKILL.md) | Audit branches and worktrees against the remote; delete merged/gone ones on approval. |
 | [`tk-threads`](skills/tk-threads/SKILL.md) | Start T3 threads with self-contained briefs, relay findings, test/fix loop, broadcast rule changes. |
