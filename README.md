@@ -19,8 +19,25 @@ Because they are symlinks, edits in this repo take effect immediately. Re-run th
 
 ## Skills
 
+Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree.
+
 | Skill | What it does |
 | --- | --- |
-| [`tk-code-review`](skills/tk-code-review/SKILL.md) | Three-axis review (Standards, Spec, Bugs) of changes since a fixed point, run by parallel Opus / Sol / Fable reviewers via T3 and merged into one table. |
-| [`tk-bug`](skills/tk-bug/SKILL.md) | Disciplined diagnosis loop for hard bugs and perf regressions: build a tight red/green feedback loop, minimise, hypothesise, instrument, fix with a regression test. Live data is read-only; writes go to a throwaway environment that gets torn down. |
-| [`tk-question`](skills/tk-question/SKILL.md) | Hands a research question to a fresh background agent that checks it against primary sources (official docs, source code, specs, first-party APIs) and reports the cited findings back in its output. |
+| [`tk-feature`](skills/tk-feature/SKILL.md) | Ticket/spec → numbered decision rounds with recommendations → confirmed plan. |
+| [`tk-done`](skills/tk-done/SKILL.md) | Finish gate: checks, real testing, cold review loop, media last, short report. |
+| [`tk-ship-no-merge`](skills/tk-ship-no-merge/SKILL.md) | Branch, commit, push, PR, green CI; never merges. Commit message + PR text when the repo forbids agent commits. |
+| [`tk-ship-merge`](skills/tk-ship-merge/SKILL.md) | Only on the user's explicit ask: ship, then merge and clean up branch, worktree and thread. |
+| [`tk-review`](skills/tk-review/SKILL.md) | Two-model review of a PR/MR or branch; blockers and worthwhile calls only; posts comment and label; re-review mode. |
+| [`tk-bug`](skills/tk-bug/SKILL.md) | Reproduce, prove the root cause across layers, explain plainly, fix on approval with a regression test. |
+| [`tk-message`](skills/tk-message/SKILL.md) | Copy-ready text: PR description, commit message, PO reply, team handoff, fix list, QA steps, agent handoff. |
+| [`tk-merge`](skills/tk-merge/SKILL.md) | Merge/rebase/combine branches, resolving conflicts by intent; table of every resolution. |
+| [`tk-ideas`](skills/tk-ideas/SKILL.md) | Ranked, numbered ideas/risks list; deep dive on a point; spawn a point into a new thread. |
+| [`tk-agents-md`](skills/tk-agents-md/SKILL.md) | Learn rules from a thread, add a rule, slim AGENTS.md without losing rules, or port it to another repo. |
+| [`tk-planning`](skills/tk-planning/SKILL.md) | Epic → FE/BE task tree with story points and totals; estimate sums. |
+| [`tk-tasks`](skills/tk-tasks/SKILL.md) | My assigned tasks by status with story-point totals, and whether each unstarted task is blocked or ready. |
+| [`tk-deps`](skills/tk-deps/SKILL.md) | Upgrade all dependencies, research breaking changes, test, report vulnerabilities fixed by severity. |
+| [`tk-git-cleanup`](skills/tk-git-cleanup/SKILL.md) | Audit branches and worktrees against the remote; delete merged/gone ones on approval. |
+| [`tk-threads`](skills/tk-threads/SKILL.md) | Start T3 threads with self-contained briefs, relay findings, test/fix loop, broadcast rule changes. |
+| [`tk-demo`](skills/tk-demo/SKILL.md) | Before/after screenshots and video of every affected UI state, compared with the design. |
+| [`tk-question`](skills/tk-question/SKILL.md) | Answer how/why/when questions from code, git history, tickets and specs; concise answer plus evidence. |
+| [`tk-tests`](skills/tk-tests/SKILL.md) | Characterisation tests for a folder, bug log, fix safe bugs, report the rest. |
