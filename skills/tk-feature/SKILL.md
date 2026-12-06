@@ -1,9 +1,9 @@
 ---
 name: tk-feature
-description: "Turn a ticket, spec or feature request into a confirmed plan through numbered rounds of decisions. Use when the user says grill/grilling, or hands over a ticket link, spec or design to implement."
+description: "Turn a ticket, spec or feature request into a confirmed plan through numbered rounds of decisions. Use when the user says grill/grilling, or hands over a ticket link, spec or design for a feature or story to implement. Bug tickets go to tk-bug, epic estimates to tk-planning."
 ---
 
-Repo rules (AGENTS.md / CLAUDE.md) win over this skill.
+Repo rules win.
 
 1. **Read everything first:** the ticket, its linked tickets, subtasks and comments, the spec, the design (Figma), and the code it touches. If a page needs a login, open it in the browser, ask the user to log in, then continue. Spec beats design; the design still supplies values the spec leaves out.
 2. **Facts are yours, decisions are the user's.** Look up anything the code, tickets or tools can answer. Ask only what needs a decision.

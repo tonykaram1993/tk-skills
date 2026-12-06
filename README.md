@@ -15,11 +15,11 @@ This symlinks every skill into:
 - `~/.claude/skills/<name>` (Claude Code)
 - `~/.agents/skills/<name>` (Codex)
 
-Because they are symlinks, edits in this repo take effect immediately. Re-run the script after adding a new skill.
+Because they are symlinks, edits in this repo take effect immediately. Run it from the main checkout (it refuses a linked worktree, whose links would break when the worktree is removed), and re-run it after a skill is added, renamed or removed: it links new skills, repoints links from other checkouts of this repo, removes broken links to skills that no longer exist, and leaves anything else alone.
 
 ## Skills
 
-Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree.
+Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, with two exceptions that always hold: no AI/tool attribution, and no merging without the user's explicit ask. The no-attribution paragraph is repeated word for word in `tk-merge`, `tk-message`, `tk-review` and `tk-ship-no-merge`; change all copies together.
 
 | Skill | What it does |
 | --- | --- |
@@ -35,8 +35,8 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree.
 | [`tk-agents-md`](skills/tk-agents-md/SKILL.md) | Learn rules from a thread, add a rule, slim AGENTS.md without losing rules, or port it to another repo. |
 | [`tk-planning`](skills/tk-planning/SKILL.md) | Epic → FE/BE task tree with story points and totals; estimate sums. |
 | [`tk-tasks`](skills/tk-tasks/SKILL.md) | My assigned tasks by status with story-point totals, and whether each unstarted task is blocked or ready. |
-| [`tk-deps`](skills/tk-deps/SKILL.md) | Upgrade all dependencies, research breaking changes, test, report vulnerabilities fixed by severity. |
-| [`tk-git-cleanup`](skills/tk-git-cleanup/SKILL.md) | Audit branches and worktrees against the remote; delete merged/gone ones on approval. |
+| [`tk-deps`](skills/tk-deps/SKILL.md) | Upgrade all dependencies, research breaking changes, test, report vulnerabilities fixed by severity; audit-only report on request. |
+| [`tk-git-cleanup`](skills/tk-git-cleanup/SKILL.md) | Audit branches and worktrees against the remote; delete merged ones on approval, never live work. |
 | [`tk-threads`](skills/tk-threads/SKILL.md) | Start T3 threads with self-contained briefs, relay findings, test/fix loop, broadcast rule changes. |
 | [`tk-demo`](skills/tk-demo/SKILL.md) | Before/after screenshots and video of every affected UI state, compared with the design. |
 | [`tk-question`](skills/tk-question/SKILL.md) | Answer how/why/when questions from code, git history, tickets and specs; concise answer plus evidence. |

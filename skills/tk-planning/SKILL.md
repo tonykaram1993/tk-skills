@@ -3,7 +3,7 @@ name: tk-planning
 description: "Break an epic or user story into front-end and back-end tasks with story-point estimates, or total existing estimates. Use for poker planning prep, task creation, 'estimate this epic'. For the status of assigned tasks use tk-tasks."
 ---
 
-Read-only on the tracker: never create or edit tickets unless asked.
+Repo rules win. Read-only on the tracker: never create or edit tickets unless asked.
 
 1. **Read** the epic, every story, subtasks, comments and linked specs. Check the code for what already exists.
 2. **Tasks:** per story, FE and BE tasks. Work on the same component or feature is one task. Don't over-split: a story usually has a few tasks per side. Each task gets a title and one line saying what it is.
@@ -17,3 +17,5 @@ Read-only on the tracker: never create or edit tickets unless asked.
    Questions that would change the scope go last, high-impact ones only.
 
 **Existing tickets:** sum their estimates per story and side in the same table.
+
+**Create tasks** (only when the user asks): show the tree first; on their go, create each task under its story with its title, one-line description and estimate, then list the new keys as `KEY-123 (title)`.

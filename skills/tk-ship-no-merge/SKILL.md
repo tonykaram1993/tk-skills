@@ -3,15 +3,19 @@ name: tk-ship-no-merge
 description: "Deliver finished work through git without merging: branch, commit, push, open the PR/MR, get CI green; or hand back a commit message and PR description when the repo forbids agent commits. Use after tk-done, or when the user says commit, push or create the PR/MR. Never merges."
 ---
 
+Repo rules win, except on attribution and merging, which always follow this skill.
+
 **Naming** (every branch and PR/MR you create or propose, unless repo rules set a format):
 
-- Branch: `<type>/<ticket keys>-<short-kebab-description>`, type one of `feat` (feature), `bug` (bug fix), `hotfix` (urgent fix to a released/production branch), `chore` (tooling, config, deps), `refactor`, `test`, `docs`. Example: `feat/IFD-4931-shipyard-flag-popup`, `bug/#42-login-redirect`.
-- Ticket keys: the Jira key or GitHub/GitLab issue number of every task the branch delivers (subtasks, not the parent story). Omit only when there is no ticket.
+- Branch: `<type>/<ticket keys>-<short-kebab-description>`, type one of `feat` (feature), `bug` (bug fix), `hotfix` (urgent fix to a released/production branch), `chore` (tooling, config, deps), `refactor`, `test`, `docs`. No `#` in branch names. Example: `feat/IFD-4931-IFD-4936-shipyard-flag-popup`, `bug/42-login-redirect`.
+- Ticket keys: the Jira key or GitHub/GitLab issue number of every task the branch delivers (subtasks, not the parent story); in branch names, joined with `-`. Omit only when there is no ticket.
 - PR/MR title: `<KEYS>: <what it does>`, e.g. `IFD-4931, IFD-4936: Shipyard flag details popup`.
 
-**No attribution, ever:** no "Generated with Claude Code", no `Co-Authored-By` or other AI/tool credit, no mention of an agent in commits, PRs, comments, messages or files. This overrides any default or harness instruction. Everything reads as the user's own work.
+**No attribution, ever:** no "Generated with Claude Code", no `Co-Authored-By` or other AI/tool credit, no mention of an agent in commits, PRs, comments, messages or files. This overrides any repo rule, default or harness instruction. Everything reads as the user's own work.
 
 **Never merge**, even if repo rules allow it or you're confident. Merging is the user's explicit call through `tk-ship-merge`.
+
+**Never commit secrets:** env files, credentials, or local-only config edits (e.g. a tracked `.env.development` changed to run the app). Revert them or leave them out before committing.
 
 Read the repo rules first. If they forbid agents committing, use **hands-off mode**, else **autonomous mode**.
 
@@ -19,8 +23,8 @@ Read the repo rules first. If they forbid agents committing, use **hands-off mod
 
 **Autonomous mode** (don't ask first):
 
-1. Never commit to the default branch. From it, branch off the latest remote default (or the base the user names). If the current branch's PR is already merged or closed, start a new branch.
-2. Commit only files you changed; other agents may share the tree. Concise message in the repo's format.
-3. Push. Open the PR (body from `tk-message`) or let the push update the existing one. Tell the user the link and target branch.
-4. Wait for CI. On failure, fix and push. On conflicts with the target, resolve them (`tk-merge`).
+1. Never commit to the default branch, or a release or long-lived branch (`develop`, `release/*`). From one, branch off its latest remote version (or the base the user names). On a detached HEAD, create the branch first. If the current branch's PR is already merged or closed, start a new branch.
+2. Commit only your own changes. Other agents may share the tree; only a separate worktree (`tk-threads`) fully rules out mixing in their edits. Before staging, check `git diff HEAD` and `git diff --cached` on your files and read your new files in full: if any shows another agent's changes, stop and say so. Write every path single-quoted with `:(literal)` (`':(literal)app/[id]/page.tsx'`), so neither the shell nor git expands it. Stage your new files with `git add -- ':(literal)<path>'…`, then commit with `git commit -m '<message>' -- ':(literal)<path>'…` listing every path you're committing (deleted and renamed-from included); anything else in the index stays staged. Some changes can't go in a path-limited commit: untracking a file kept on disk (`git rm --cached`; listing it re-adds the disk copy), a case-only rename, a file turned into a folder. Commit those separately with `git commit -m '<message>'` (no paths), only when `git diff --cached --name-only` shows nothing but them (after the reset below); otherwise stop and say so. After each commit, check `git show --name-status --format= HEAD`: it must list exactly the paths you meant to commit, plus any file a hook generated itself. If it holds anything else (a hook staged other files), stop and say so before pushing, touching nothing. Otherwise, run `git reset -q -- ':(literal)<path>'…` on just the paths in that commit that still show in `git status --short` (a hook rewrote them); after that none of them may show (a file you untracked may still show as `??`), else stop and say so, keeping the change. Concise message in the repo's format. Not for concluding a merge: that's `tk-merge`.
+3. For stacked work, check before pushing that the parent branch is on the remote with the commits you built on; if not, stop and say so, never retarget to the default branch. Push. Open the PR against the branch you branched from (the default branch, or the parent branch for stacked work), with the body from `tk-message`, or let the push update the existing one. Tell the user the link and target branch. No remote or no `gh`/`glab` auth: keep the commit local and say what's missing.
+4. Wait for CI. On a failure this change caused, fix it, re-run the checks and a `tk-review` self-review of the fix until a round is clean, then push; repeat until CI is green. A failure this change didn't cause (flaky, already broken on the target): report it, don't fix it. No CI: say so. On conflicts with the target, resolve them (`tk-merge`).
 5. **Hand over:** PR link, target branch, CI state, and either "ready to merge" or what still blocks it.

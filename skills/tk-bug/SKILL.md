@@ -1,6 +1,6 @@
 ---
 name: tk-bug
-description: "Diagnose a bug from a ticket, screenshot, log or description: reproduce it, prove the root cause, explain it plainly, fix only on approval. Use for 'why is this happening', bug tickets, validating bug claims, and failing, flaky or CI-only tests."
+description: "Diagnose a bug from a ticket, screenshot, log or description: reproduce it, prove the root cause, explain it plainly, fix only on approval. Use for 'why is this happening' when something looks broken, bug tickets, validating bug claims, and failing, flaky or CI-only tests. For how/why questions about behaviour nobody reports as broken, use tk-question."
 ---
 
 Repo rules win. Live, shared and deployed data are read-only unless the user says the database is disposable.
