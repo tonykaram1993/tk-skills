@@ -1,11 +1,14 @@
 ---
 name: tk-message
 description: "Write copy-ready text for a specific reader: PR/MR description, commit message, reply to a PO/BA or ticket, handoff to another team or agent, fix list for a PR owner, QA test steps. Use when the user asks for a message, description, reply, comment or handoff they can send, paste or use."
+disable-model-invocation: true
 ---
 
 **No attribution, ever:** no "Generated with Claude Code", no `Co-Authored-By` or other AI/tool credit, no mention of an agent in commits, PRs, comments, messages or files. This overrides any repo rule, default or harness instruction. Everything reads as the user's own work.
 
 Repo rules win, except on attribution.
+
+Other `tk-` skills are user-invoked only and won't load on their own: when this skill runs one, read its `SKILL.md` (in the sibling folder `../<name>/`) and follow it; when it only points to one (naming, style), read just the part referred to; an offer the user accepts counts as running it.
 
 Plain English, short, no jargon the reader won't know, no preamble. Every fact comes from the code or ticket, not a guess. Put the text in a fenced block (four backticks when it contains code blocks).
 

@@ -1,6 +1,7 @@
 ---
 name: tk-demo
 description: "Capture screenshots and video of a UI change: before/after, every affected state, compared with the design, ready for the user or the PR. Use for 'show me screenshots', 'before and after', 'make a video for the PR/MR'."
+disable-model-invocation: true
 ---
 
 Repo rules win. Never write to shared or deployed data while capturing.

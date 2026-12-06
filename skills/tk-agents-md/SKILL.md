@@ -1,9 +1,12 @@
 ---
 name: tk-agents-md
 description: "Maintain agent instruction files (AGENTS.md, CLAUDE.md): add rules learned from the current thread, add a rule, slim the file without losing rules, or make a portable version for another repo. Use for 'add this to agents.md', 'what learnings should we add', 'agents.md is bloated'."
+disable-model-invocation: true
 ---
 
 Repo rules win. Work on the files agents load in this repo. Edit only after the user approves the proposal, unless they asked for the edit directly.
+
+Other `tk-` skills are user-invoked only and won't load on their own: when this skill runs one, read its `SKILL.md` (in the sibling folder `../<name>/`) and follow it; when it only points to one (naming, style), read just the part referred to; an offer the user accepts counts as running it.
 
 - **Learn.** Find the mistakes in this thread the user had to correct or repeat. Propose one rule for each: imperative, general (not tied to this task), one or two lines, and where it goes. If a rule already exists and was broken, propose strengthening it instead of adding one.
 - **Add.** Put the rule where it belongs, merged with related rules. No duplicate sections.

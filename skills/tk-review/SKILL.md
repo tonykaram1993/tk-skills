@@ -1,6 +1,7 @@
 ---
 name: tk-review
 description: "Review a PR/MR, branch or diff with two independent model reviewers, verify findings in code and the running app, and report only blockers and worthwhile judgement calls. Use for any code review request, a re-review after new commits, or a PR/MR URL to review."
+disable-model-invocation: true
 ---
 
 Repo rules win. A repo review skill, checklist or folder READMEs are read and passed to the reviewers. If you are one of the reviewers another agent briefed, don't use this skill: review directly.
