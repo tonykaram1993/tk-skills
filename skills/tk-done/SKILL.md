@@ -4,19 +4,20 @@ description: "Finish gate before saying a change is done: checks, real testing, 
 disable-model-invocation: true
 ---
 
-Repo rules win. Do these in order; don't hand over until all pass (step 4's cap excepted). Mark each step that can't run, with the reason, in the report: **not applicable** when it doesn't apply to this repo or change (no app, no tests); **blocked** when it applies but couldn't run (app won't start, no reviewer at all). One reviewer missing while the other ran is not blocked.
+Repo rules win. Do these in order; don't hand over until all pass (except what the review loop below leaves for the report). Mark each step that can't run, with the reason, in the report: **not applicable** when it doesn't apply to this repo or change (no app, no tests); **blocked** when it applies but couldn't run (app won't start, no reviewer at all). One reviewer missing while the other ran is not blocked.
 
 Other `tk-` skills are user-invoked only and won't load on their own: when this skill runs one, read its `SKILL.md` (in the sibling folder `../<name>/`) and follow it; when it only points to one (naming, style), read just the part referred to; an offer the user accepts counts as running it.
 
 1. **Checks.** Run the repo's typecheck, lint, format and tests (find them in package scripts, Makefile, CI config). Fix what your change broke.
 2. **Test it for real.** Exercise every changed behaviour in the running app: browser for UI, terminal/HTTP for APIs. Start dev servers yourself; ask the user only if you can't (missing env, credentials). If a page needs a login, open it and ask the user to log in. Never write to shared or deployed data unless the user says the database is a disposable local one. For UI built from a design, compare each state with the design and fix differences the spec doesn't overrule (for an approved `tk-prototype` prototype, only layout, behaviour and details the user chose).
 3. **Fix now.** Don't park something you can fix in a TODO. TODO only what is blocked outside your control.
-4. **Cold review.** Read the whole change set (`git diff --merge-base <base>` plus untracked files) as if it were someone else's PR: naming, placement, duplication, leftovers. Fix. Then run `tk-review` in self-review mode. Reviews are read-only: no edits while one runs. Fix the findings, re-run the step 1 checks, then review only what the fixes changed. Repeat until a round finds nothing left to fix (no blockers, no worth-doing items), at most 5 `tk-review` runs in total. If the fifth still finds something, leave those findings unfixed and list them in the report: a blocker among them stops delivery, worth-doing items alone don't. No changes after the last review: anything that changes code later goes back through the checks and a review of that change.
+4. **Cold review.** Read the whole change set (`git diff --merge-base <base>` plus untracked files) as if it were someone else's PR: naming, placement, duplication, leftovers. Fix. Then run the **review loop** below. No changes after its last round, except the undo it allows: anything else that changes code later goes back through the checks and a new review loop on just that change, with its own limit. Never use one to fix what this loop left, unless the user asks.
 5. **Media last.** For visible changes, capture screenshots/video now (`tk-demo`, listing design differences without fixing them), so they show the final code.
 6. **Report**, short:
    - confidence (high/medium/low) and why; regressions checked
    - what you tested and how; what you couldn't test
    - a few real records/URLs the user can check themselves
+   - review findings left unfixed, blockers first, and any fix undone
    - open questions and TODOs added
 
 Then, only if no blocker or blocked step remains:
@@ -25,3 +26,15 @@ Then, only if no blocker or blocked step remains:
 - ran because the user asked a question ("did you test it?"): report only.
 
 With a blocker or blocked step left, report and don't deliver.
+
+## Review loop
+
+From round 2, only blockers (as `tk-review` defines them) keep it going: every extra fix is new code that can add bugs. A round is one `tk-review` run in self-review mode; at most **4 rounds** in total, unless the user sets another limit ("this is the last review" does). Reviews are read-only: no edits while one runs. After fixing, re-run the step 1 checks before the next round.
+
+- **Round 1** covers the whole change set. Fix its blockers and worth-doing items together, then go to round 2. Nothing to fix: done.
+- **Round 2 on** looks for blockers only, in what changed since the last round and the code that could affect. Fix only blockers; list any new worth-doing item in the report, however small the fix (step 3 doesn't apply here). No blockers: done.
+- **The last allowed round**, even if it's round 1: fix nothing it finds, apart from the undo below. List its worth-doing items; its blockers are left.
+- **Blocker caused by a worth-doing fix:** undo that fix rather than patch it, and list its item as left. If that puts the code it touched back exactly as an earlier round reviewed it, without bringing back a blocker, the undo needs only the checks: with no other blocker open, the loop is done. Otherwise it's a fix like any other and needs the next round; with no round left, don't undo, and the blocker is left.
+- **Fixes caused blockers two rounds in a row:** stop patching and rethink that part, preferably into something simpler. The limit still holds.
+- **A blocker that is left** stops delivery until the user chooses: fix it with another round, or accept it. Both are the user's call alone, about that blocker, after being told what it breaks; a general "merge" or "ship it" isn't enough. An agent working without the user (`tk-feature-auto`) makes neither choice and treats it as left. An accepted blocker no longer counts as left, but stays in the report.
+- **Bringing the target branch in** (merge or rebase) gets its own review, outside the limit: blockers only, on the conflict resolutions and how the two sides interact. Fix what it finds and review that fix once; a blocker found then is left.

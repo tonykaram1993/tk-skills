@@ -12,7 +12,7 @@ Repo rules win: if agents may not commit, fast-forward when possible (it authors
 2. **Merge** (see above when agents may not commit), or rebase if the user asked and agents may commit.
 3. **Each conflict:** read both sides' commits, PRs and tickets to learn why each change was made. Keep both intents; where they truly clash, pick the one matching the merge's goal. Invent no new behaviour. Also check auto-merged code that interacts with the conflicts (renames, moved code, the same fix made twice).
 4. **Checks:** reinstall if lockfiles changed, then typecheck, lint and tests. Fix what the merge broke.
-5. **Finish** the merge/rebase; commit and push per repo rules.
+5. **Finish** the merge/rebase; commit and push per repo rules. Called by another `tk-` skill: leave the push to it, since it reviews the result first.
 6. **Report** a table: file | conflict | resolution | why. Flag any call the user should confirm.
 
 Never `--abort` or force-push a shared branch unless the user says so.
