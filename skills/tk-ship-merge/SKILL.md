@@ -1,12 +1,16 @@
 ---
 name: tk-ship-merge
 description: "Ship and merge: everything tk-ship-no-merge does, then merge the PR/MR and clean up. Only when the user explicitly asks to merge."
-disable-model-invocation: true
 ---
 
-Merging is the user's call. Run this only when the user explicitly asked to merge (invoked this skill or said "merge"), never on your own initiative or because repo rules allow it. If the repo forbids agents committing, don't merge; say so.
+Repo rules win, except that merging is the user's call. Run this only when the user explicitly asked to merge this work (invoked this skill or said to merge the PR/MR; "merge main into my branch" is `tk-merge`), never on your own initiative or because repo rules allow it. If the repo forbids agents committing, don't merge; say so.
 
-1. Run `tk-ship-no-merge` (naming, no attribution, commit, push, PR, CI).
-2. **Merge only** when CI is green, no question is open, you're confident nothing regressed, and every condition the user gave holds ("if CI passes", "if confident"). Otherwise stop and say what blocks it. If the user made another PR a prerequisite, wait for it to merge, update this branch, re-test, then merge.
-3. Use the repo's usual merge method (squash, merge commit or rebase, as recent merges show).
-4. **After merging:** delete the remote and local branch and its worktree, update the local target branch, settle the thread if the tool supports it, and report the merge commit.
+1. If there are changes not yet shipped: run `tk-done` on them unless it already passed on this exact change set (it hands back here instead of delivering); if it leaves a blocker or blocked step, stop and report. Then `tk-ship-no-merge` (naming, no attribution, commit, push, PR, CI). With nothing unshipped, go to step 2.
+2. **Merge only** when CI is green, `tk-done` left no blocker or blocked step, no question is open, you're confident nothing regressed, and every condition the user gave holds ("if CI passes", "if confident"). Otherwise stop and say what blocks it. If the user made another PR a prerequisite, wait for it to merge, update this branch, re-test, then merge.
+3. Use the repo's usual merge method (squash, merge commit or rebase, as recent merges show). Merge only the head CI passed on (`gh pr merge --match-head-commit <sha>` / `glab mr merge --sha <sha>`). Never bypass branch protection or required reviews (no `--admin`).
+4. **After merging**, once the host shows the PR/MR as merged, in this order, never with a bare `--force`:
+   1. report the merge commit;
+   2. delete the remote branch only if it still points at the merged head (`git push --force-with-lease=<branch>:<sha> origin --delete <branch>`), unless the merge already deleted it;
+   3. if a local target branch exists, fast-forward it: `git fetch origin refs/heads/<target>:refs/heads/<target>` when it isn't checked out anywhere; else `git fetch origin refs/heads/<target>:refs/remotes/origin/<target>`, then, only if the checkout that has it is clean, `git merge --ff-only refs/remotes/origin/<target>` in that checkout; otherwise skip and say so;
+   4. from the main checkout (not from inside the worktree), remove the worktree, then the local branch (switch off it first if it's checked out there). If the worktree has uncommitted or untracked files, stop and list them. After a squash or rebase merge `git branch -d` refuses; use `-D` only when the local tip is the merged head;
+   5. settle the thread if the tool supports it.
