@@ -26,6 +26,7 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, w
 | Skill | What it does |
 | --- | --- |
 | [`tk-feature`](skills/tk-feature/SKILL.md) | Ticket/spec → numbered decision rounds with recommendations → confirmed plan. |
+| [`tk-prototype`](skills/tk-prototype/SKILL.md) | UI idea → 5 clickable prototypes (3 asked, 2 suggested) → changes on feedback until one is approved as the design. |
 | [`tk-done`](skills/tk-done/SKILL.md) | Finish gate: checks, real testing, cold review loop, media last, short report. |
 | [`tk-ship-no-merge`](skills/tk-ship-no-merge/SKILL.md) | Branch, commit, push, PR, green CI; never merges. Commit message + PR text when the repo forbids agent commits. |
 | [`tk-ship-merge`](skills/tk-ship-merge/SKILL.md) | Only on the user's explicit ask: ship, then merge and clean up branch, worktree and thread. |
