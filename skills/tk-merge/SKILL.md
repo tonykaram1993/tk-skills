@@ -1,6 +1,7 @@
 ---
 name: tk-merge
 description: "Merge or rebase branches and resolve conflicts by preserving each side's intent: combine branches into a new one, bring a base into a feature branch, or sync a local branch with its remote. Use for merge conflicts, 'merge X into Y', 'update my branch'."
+disable-model-invocation: true
 ---
 
 Repo rules win: if agents may not commit, fast-forward when possible (it authors no commit); for a true merge use `git merge --no-ff --no-commit` and leave the resolved result uncommitted, and say so. Hand a rebase or a combine needing more than one merge back to the user, since they can't be done without committing.

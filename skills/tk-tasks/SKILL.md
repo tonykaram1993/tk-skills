@@ -1,6 +1,7 @@
 ---
 name: tk-tasks
 description: "Report the status of the user's assigned tasks in an epic, sprint, board or overall: done, in progress, not started, story-point totals, and whether each unstarted task is blocked or ready. Use for 'which of my tasks are done', 'sprint status', 'what can I start next'."
+disable-model-invocation: true
 ---
 
 Repo rules win. Read-only on the tracker: never change a ticket.

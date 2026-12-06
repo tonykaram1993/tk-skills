@@ -19,6 +19,8 @@ Because they are symlinks, edits in this repo take effect immediately. Run it fr
 
 ## Skills
 
+Every skill is user-invoked only: agents never start one on their own (`disable-model-invocation: true` in `SKILL.md` for Claude Code, `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex). Run one with `/tk-<name>` in Claude Code or `$tk-<name>` in Codex. A skill you invoke may still run another as one of its steps, by reading that skill's `SKILL.md`. Review loops (`tk-done`, CI fixes in `tk-ship-no-merge`) stop after 5 rounds and report what's left.
+
 Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, with two exceptions that always hold: no AI/tool attribution, and no merging without the user's explicit ask. The no-attribution paragraph is repeated word for word in `tk-merge`, `tk-message`, `tk-review` and `tk-ship-no-merge`; change all copies together.
 
 | Skill | What it does |

@@ -1,12 +1,15 @@
 ---
 name: tk-ship-merge
 description: "Ship and merge: everything tk-ship-no-merge does, then merge the PR/MR and clean up. Only when the user explicitly asks to merge."
+disable-model-invocation: true
 ---
 
-Repo rules win, except that merging is the user's call. Run this only when the user explicitly asked to merge this work (invoked this skill or said to merge the PR/MR; "merge main into my branch" is `tk-merge`), never on your own initiative or because repo rules allow it. If the repo forbids agents committing, don't merge; say so.
+Repo rules win, except that merging is the user's call. Run this only when the user invoked it, or when a chain the user started (a skill they invoked, one it ran, or a thread whose `tk-threads` brief says the user asked to merge) reaches it and the user explicitly asked to merge this work ("merge main into my branch" is `tk-merge`); never on your own initiative or because repo rules allow it. If the repo forbids agents committing, don't merge; say so.
 
-1. If there are changes not yet shipped: run `tk-done` on them unless it already passed on this exact change set (it hands back here instead of delivering); if it leaves a blocker or blocked step, stop and report. Then `tk-ship-no-merge` (naming, no attribution, commit, push, PR, CI). With nothing unshipped, go to step 2.
-2. **Merge only** when CI is green, `tk-done` left no blocker or blocked step, no question is open, you're confident nothing regressed, and every condition the user gave holds ("if CI passes", "if confident"). Otherwise stop and say what blocks it. If the user made another PR a prerequisite, wait for it to merge, update this branch, re-test, then merge.
+Other `tk-` skills are user-invoked only and won't load on their own: when this skill runs one, read its `SKILL.md` (in the sibling folder `../<name>/`) and follow it; when it only points to one (naming, style), read just the part referred to; an offer the user accepts counts as running it.
+
+1. If there are changes not yet shipped: run `tk-done` on them unless it already ran to its report on this exact change set with no blocker or blocked step (it hands back here instead of delivering); if it leaves a blocker or blocked step, stop and report. Then `tk-ship-no-merge` (naming, no attribution, commit, push, PR, CI). With nothing unshipped, go to step 2.
+2. **Merge only** when CI is green, `tk-done` left no blocker or blocked step, no question is open, you're confident nothing regressed, and every condition the user gave holds ("if CI passes", "if confident"). Otherwise stop and say what blocks it. Worth-doing findings left by a 5-round review cap (`tk-done` or a CI fix) don't block the merge; list them in the report. If the user made another PR a prerequisite, wait for it to merge, update this branch, re-test, then merge.
 3. Use the repo's usual merge method (squash, merge commit or rebase, as recent merges show). Merge only the head CI passed on (`gh pr merge --match-head-commit <sha>` / `glab mr merge --sha <sha>`). Never bypass branch protection or required reviews (no `--admin`).
 4. **After merging**, once the host shows the PR/MR as merged, in this order, never with a bare `--force`:
    1. report the merge commit;

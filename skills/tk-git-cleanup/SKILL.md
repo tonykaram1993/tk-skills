@@ -1,6 +1,7 @@
 ---
 name: tk-git-cleanup
 description: "Audit local git branches and worktrees against the remote and clean up the ones that are merged. Use for 'which branches are merged', 'clean up branches/worktrees'."
+disable-model-invocation: true
 ---
 
 Repo rules win.
