@@ -23,7 +23,7 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree.
 
 | Skill | What it does |
 | --- | --- |
-| [`tk-grill`](skills/tk-grill/SKILL.md) | Ticket/spec → numbered decision rounds with recommendations → confirmed plan. |
+| [`tk-feature`](skills/tk-feature/SKILL.md) | Ticket/spec → numbered decision rounds with recommendations → confirmed plan. |
 | [`tk-done`](skills/tk-done/SKILL.md) | Finish gate: checks, real testing, cold review loop, media last, short report. |
 | [`tk-ship-no-merge`](skills/tk-ship-no-merge/SKILL.md) | Branch, commit, push, PR, green CI; never merges. Commit message + PR text when the repo forbids agent commits. |
 | [`tk-ship-merge`](skills/tk-ship-merge/SKILL.md) | Only on the user's explicit ask: ship, then merge and clean up branch, worktree and thread. |
@@ -33,7 +33,7 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree.
 | [`tk-merge`](skills/tk-merge/SKILL.md) | Merge/rebase/combine branches, resolving conflicts by intent; table of every resolution. |
 | [`tk-ideas`](skills/tk-ideas/SKILL.md) | Ranked, numbered ideas/risks list; deep dive on a point; spawn a point into a new thread. |
 | [`tk-agents-md`](skills/tk-agents-md/SKILL.md) | Learn rules from a thread, add a rule, slim AGENTS.md without losing rules, or port it to another repo. |
-| [`tk-breakdown`](skills/tk-breakdown/SKILL.md) | Epic → FE/BE task tree with story points and totals; estimate sums. |
+| [`tk-planning`](skills/tk-planning/SKILL.md) | Epic → FE/BE task tree with story points and totals; estimate sums. |
 | [`tk-tasks`](skills/tk-tasks/SKILL.md) | My assigned tasks by status with story-point totals, and whether each unstarted task is blocked or ready. |
 | [`tk-deps`](skills/tk-deps/SKILL.md) | Upgrade all dependencies, research breaking changes, test, report vulnerabilities fixed by severity. |
 | [`tk-git-cleanup`](skills/tk-git-cleanup/SKILL.md) | Audit branches and worktrees against the remote; delete merged/gone ones on approval. |

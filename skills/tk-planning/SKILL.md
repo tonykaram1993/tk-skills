@@ -1,5 +1,5 @@
 ---
-name: tk-breakdown
+name: tk-planning
 description: "Break an epic or user story into front-end and back-end tasks with story-point estimates, or total existing estimates. Use for poker planning prep, task creation, 'estimate this epic'. For the status of assigned tasks use tk-tasks."
 ---
 
