@@ -41,7 +41,7 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, w
 | [`tk-planning`](skills/tk-planning/SKILL.md) | Epic → FE/BE task tree with story points and totals; estimate sums. |
 | [`tk-tasks`](skills/tk-tasks/SKILL.md) | My assigned tasks by status with story-point totals, and whether each unstarted task is blocked or ready. |
 | [`tk-deps`](skills/tk-deps/SKILL.md) | Upgrade all dependencies, research breaking changes, test, report vulnerabilities fixed by severity; audit-only report on request. |
-| [`tk-git-cleanup`](skills/tk-git-cleanup/SKILL.md) | Audit branches and worktrees against the remote; delete merged ones on approval, never live work. |
+| [`tk-git-cleanup`](skills/tk-git-cleanup/SKILL.md) | Find branches and worktrees that are merged or left behind by closed threads, in this repo or everywhere; delete on approval, never live work. |
 | [`tk-threads`](skills/tk-threads/SKILL.md) | Start T3 threads with self-contained briefs, relay findings, test/fix loop, broadcast rule changes. |
 | [`tk-demo`](skills/tk-demo/SKILL.md) | Before/after screenshots and video of every affected UI state, compared with the design. |
 | [`tk-question`](skills/tk-question/SKILL.md) | Answer how/why/when questions from code, git history, tickets and specs; concise answer plus evidence. |
