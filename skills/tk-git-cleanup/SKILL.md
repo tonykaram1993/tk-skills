@@ -8,7 +8,7 @@ Repo rules win.
 
 **Scope:** the current repo. When the user says "everywhere", every T3 project that is a git repo (once per repo, following that repo's rules), in one report with a table per repo.
 
-An *item* is a local branch with its worktree if it has one, or a worktree on no branch, judged by the commit it's on. *Long-lived* branches are the default and release branches, `develop` and the like, and any branch another PR/MR targets or targeted.
+An *item* is a local branch with its worktree if it has one (all of them, if several share it), or a worktree on no branch, judged by the commit it's on. *Long-lived* branches are the default and release branches, `develop` and the like, and any branch another PR/MR targets or targeted.
 
 1. **Collect.** `git fetch --all --prune`, then the repo's PRs/MRs in every state (`gh`/`glab`, all pages), `git worktree list --porcelain` and the local branches. If the fetch or the PR/MR list fails, say so and only report, deleting nothing. A repo with no remote has no PRs/MRs. For each item, find:
    - **Merge state**, against the remote's version of the long-lived branches (the local one if there's no remote):
@@ -18,7 +18,7 @@ An *item* is a local branch with its worktree if it has one, or a worktree on no
    - **Local-only commits**, unless merged: commits on no branch of a remote just fetched and no long-lived local branch (`git rev-list <tip> --not --remotes=<remote> <long-lived>…`, one `--remotes` per remote).
    - **Files that would be lost** with the worktree (none if its folder is already gone). Git deletes the last two kinds without warning:
      - uncommitted and untracked files (`git status --porcelain --untracked-files=all --ignored=matching`)
-     - ignored files, except dependencies, build output, caches, and files identical to the main checkout's copy
+     - ignored files, except dependencies, build output, caches, and files identical to the main checkout's copy. Git shows an ignored folder as one line (`!! private/`): unless it's one of those exceptions, list what's inside (`git ls-files --others --ignored --exclude-standard -- <folder>`)
      - edits hidden by `skip-worktree` or `assume-unchanged`: files flagged in `git ls-files -v` that exist on disk and differ from the index
    - **Last activity:** the newest of the tip's commit date, the branch's last reflog entry and the worktree's last `HEAD` reflog entry.
    - **Thread** (step 2).
@@ -27,7 +27,7 @@ An *item* is a local branch with its worktree if it has one, or a worktree on no
    - **Closed:** no matching thread is open, and at least one is settled or archived. Look for it only for unmerged or new items with activity in the last 14 days, local-only commits or files that would be lost; it changes nothing for the rest. `t3_thread_search` with the repo's `projectId` and the branch name (for a worktree on no branch, the last one in its `HEAD` reflog), then read the hits to confirm the match; a similar title isn't one.
    - **None:** no match found. T3's tools don't list archived threads, so their items usually land here. Also use this when threads can't be read, and say so.
 3. **Group** each item by the first rule that fits:
-   1. **Keep:** long-lived branches, whatever the main checkout or this thread's worktree has checked out, a locked worktree, an open PR/MR, an active thread.
+   1. **Keep:** long-lived branches, whatever the main checkout or this thread's worktree has checked out, a locked worktree, an open PR/MR (for a worktree on no branch, one whose head is its commit), an active thread.
    2. **Keep:** an open thread, unless the item is merged and no files would be lost.
    3. **Safe:** nothing to lose (no local-only commits and no files that would be lost), and one of: merged; thread closed; no thread and no activity for 14 days.
    4. **Your call:** its thread is closed, or it's merged, but commits or files would be lost.
