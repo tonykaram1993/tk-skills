@@ -26,8 +26,8 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, w
 | Skill | What it does |
 | --- | --- |
 | [`tk-spec-analysis`](skills/tk-spec-analysis/SKILL.md) | Specs + designs, compared with the current app by parallel sub-agents → questions for the PO, designer and back end, with suggested answers → follow-ups until nothing is open. |
-| [`tk-feature`](skills/tk-feature/SKILL.md) | Ticket/spec → numbered decision rounds with recommendations → confirmed plan. |
-| [`tk-feature-auto`](skills/tk-feature-auto/SKILL.md) | `tk-feature` while you're away: takes the recommended answers, builds, tests, opens the PR (draft if something is blocked) and lists every decision it made for you; never merges. |
+| [`tk-feature`](skills/tk-feature/SKILL.md) | Ticket/spec → numbered decision rounds with recommendations → confirmed plan. Moves the ticket to Dev on "go", Waiting MR when the PR opens and Done when it merges; stops if it's already past Dev. |
+| [`tk-feature-auto`](skills/tk-feature-auto/SKILL.md) | `tk-feature` while you're away: takes the recommended answers, builds, tests, opens the PR (draft if something is blocked) and lists every decision it made for you; moves the ticket to Dev and Waiting MR; never merges. |
 | [`tk-prototype`](skills/tk-prototype/SKILL.md) | UI idea → 5 clickable prototypes (3 asked, 2 suggested) → changes on feedback until one is approved as the design. |
 | [`tk-done`](skills/tk-done/SKILL.md) | Finish gate: checks, real testing, cold review loop, media last, short report. |
 | [`tk-ship-no-merge`](skills/tk-ship-no-merge/SKILL.md) | Branch, commit, push, PR, green CI; never merges. Commit message + PR text when the repo forbids agent commits. |

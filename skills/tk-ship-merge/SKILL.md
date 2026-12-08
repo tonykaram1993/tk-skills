@@ -13,7 +13,8 @@ Other `tk-` skills are user-invoked only and won't load on their own: when this 
 3. Use the repo's usual merge method (squash, merge commit or rebase, as recent merges show). Merge only the head CI passed on (`gh pr merge --match-head-commit <sha>` / `glab mr merge --sha <sha>`). Never bypass branch protection or required reviews (no `--admin`).
 4. **After merging**, once the host shows the PR/MR as merged, in this order, never with a bare `--force`:
    1. report the merge commit;
-   2. delete the remote branch only if it still points at the merged head (`git push --force-with-lease=<branch>:<sha> origin --delete <branch>`), unless the merge already deleted it;
-   3. if a local target branch exists, fast-forward it: `git fetch origin refs/heads/<target>:refs/heads/<target>` when it isn't checked out anywhere; else `git fetch origin refs/heads/<target>:refs/remotes/origin/<target>`, then, only if the checkout that has it is clean, `git merge --ff-only refs/remotes/origin/<target>` in that checkout; otherwise skip and say so;
-   4. from the main checkout (not from inside the worktree), remove the worktree, then the local branch (switch off it first if it's checked out there). If the worktree has uncommitted or untracked files, stop and list them. After a squash or rebase merge `git branch -d` refuses; use `-D` only when the local tip is the merged head;
-   5. settle the thread if the tool supports it.
+   2. for feature work with a ticket, move the ticket to Done (`tk-feature`, **Ticket status**);
+   3. delete the remote branch only if it still points at the merged head (`git push --force-with-lease=<branch>:<sha> origin --delete <branch>`), unless the merge already deleted it;
+   4. if a local target branch exists, fast-forward it: `git fetch origin refs/heads/<target>:refs/heads/<target>` when it isn't checked out anywhere; else `git fetch origin refs/heads/<target>:refs/remotes/origin/<target>`, then, only if the checkout that has it is clean, `git merge --ff-only refs/remotes/origin/<target>` in that checkout; otherwise skip and say so;
+   5. from the main checkout (not from inside the worktree), remove the worktree, then the local branch (switch off it first if it's checked out there). If the worktree has uncommitted or untracked files, stop and list them. After a squash or rebase merge `git branch -d` refuses; use `-D` only when the local tip is the merged head;
+   6. settle the thread if the tool supports it.
