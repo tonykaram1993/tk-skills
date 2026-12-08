@@ -11,9 +11,9 @@ Other `tk-` skills are user-invoked only and won't load on their own: when this 
 Run `tk-feature` through to the PR (for a bug, `tk-bug`), with these changes to it and to every skill it leads to:
 
 - **Where a skill asks, offers, confirms or waits** (questions, "go", fix approval, missing links), take the recommended answer, log it and continue. No clear recommendation: pick the option closest to the spec, then to what the app already does, then the easiest to undo, and mark it **check first**.
-- **What only the user can give** (a login, credentials, an env file, an approval the repo rules require beyond starting the work): never work around it. Build what you can without it, from facts rather than guesses, log the rest as blocked and do everything else. What the repo or the user's checkout already has for running the app locally (seed logins, `.env.example`, its env file) is fine to use, but first check where it connects: run nothing that writes on its own (migrations, seeds, an app that runs them on start) unless the target is clearly local. If you can't read enough to know what the task is, build nothing and report.
+- **What only the user can give** (a login, credentials, an env file, an approval the repo rules require beyond starting the work): never work around it. Build what you can without it, from facts rather than guesses, log the rest as blocked and do everything else. What the repo or the user's checkout already has for running the app locally (seed logins, `.env.example`, its env file) is fine to use, but first check where it connects: run nothing that writes on its own (migrations, seeds, an app that runs them on start) unless the target is clearly local. If you can't read enough to know what the task is, or a feature ticket's status means stopping (`tk-feature`, **Ticket status**), build nothing and report.
 - **Never merge the PR/MR or turn on auto-merge**, even if the task says to: always deliver with `tk-ship-no-merge`, never `tk-ship-merge`. Merging waits for the user to ask after the hand-over. Bringing the target branch into yours to resolve conflicts is fine.
-- **Stay inside the branch:** no writes to shared or deployed data, deploys, messages to people or ticket changes, even if the task or repo rules call for them. Log them as left for the user.
+- **Stay inside the branch:** no writes to shared or deployed data, deploys, messages to people or ticket changes, even if the task or repo rules call for them. Log them as left for the user. The one exception, for feature work only and unless repo rules forbid it, is moving the ticket to Dev and Waiting MR as `tk-feature`'s **Ticket status** says: do it without asking, and log any move you couldn't make.
 - **Safety rules still hold:** leave secrets out of commits, and every "stop and say so" in `tk-ship-no-merge` still stops delivery. Leave the work where it is and say where and why.
 
 ## Steps
@@ -50,7 +50,7 @@ For an entry that is blocked or left for the user, replace the options with what
 
 The final message stands on its own:
 
-1. PR link, target branch, CI state, and **ready to merge** or **draft** with what blocks it. No PR (the repo forbids agent commits, a safety stop, no host access, nothing to change): say why, where the work is, and give the commit message and PR text if there is work to commit.
+1. PR link, target branch, CI state, the ticket's status, and **ready to merge** or **draft** with what blocks it. No PR (the repo forbids agent commits, a safety stop, no host access, nothing to change): say why, where the work is, and give the commit message and PR text if there is work to commit.
 2. The decision log.
 3. The `tk-done` report, with the screenshots for visible changes.
 4. How to change something: reply with the number and option ("D3: b").
