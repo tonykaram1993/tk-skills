@@ -10,7 +10,7 @@ Other `tk-` skills are user-invoked only and won't load on their own: when this 
 
 **Naming** (every branch and PR/MR you create or propose, unless repo rules set a format):
 
-- Branch: `<type>/<ticket keys>-<short-kebab-description>`, type one of `feat` (feature), `bug` (bug fix), `hotfix` (urgent fix to a released/production branch), `chore` (tooling, config, deps), `refactor`, `test`, `docs`. No `#` in branch names. Example: `feat/IFD-4931-IFD-4936-shipyard-flag-popup`, `bug/42-login-redirect`.
+- Branch: the project's own format wins, including how it writes ticket keys. Before proposing or creating a name, look for it in the repo rules, then project memory, then the pattern recent remote branches share (`git branch -r --sort=-committerdate`; ignore tool-made ones like `t3/…` or `dependabot/…`). Only when there is none: `<type>/<ticket keys>-<short-kebab-description>`, type one of `feat` (feature), `bug` (bug fix), `hotfix` (urgent fix to a released/production branch), `chore` (tooling, config, deps), `refactor`, `test`, `docs`. No `#` in branch names. Example: `feat/SHOP-12-SHOP-15-export-filters`, `bug/42-login-redirect`.
 - Ticket keys: the Jira key or GitHub/GitLab issue number of every task the branch delivers (subtasks, not the parent story); in branch names, joined with `-`. Omit only when there is no ticket.
 - PR/MR title: `<KEYS>: <what it does>`, e.g. `IFD-4931, IFD-4936: Shipyard flag details popup`.
 
