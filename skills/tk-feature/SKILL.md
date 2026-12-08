@@ -13,14 +13,19 @@ Other `tk-` skills are user-invoked only and won't load on their own: when this 
 3. **Ask in rounds.** A round holds every question that doesn't depend on an unanswered one. Number questions across rounds (round 2 continues at the next number):
 
    **Q<n>. <title>**: <one or two sentences>. a) … b) …
+
    ➡️ <recommendation, one line>
 
-   State obvious answers as assumptions instead of asking. Name tickets as `KEY-123 (title)`, never the bare key.
+   The recommendation is always its own paragraph, with a blank line before and after it, never inside the question or its options.
+
+   **Only questions until all are answered.** A round's message holds its questions and nothing else: no findings, assumptions, scope, plan or recap of the answers so far. A fact the user needs to decide goes inside its question; the rest waits for the summary (step 6). Exceptions: an explanation the user asked for or needs (step 4), what `tk-prototype` shows with its prototypes (once one is approved, what it settles waits for the summary too), anything that stops you from going on (a login, the ticket's status), and a one-line note the user's rules require (skills used), below the questions.
+
+   Don't ask what has an obvious answer: keep it as an assumption for the summary. If getting it wrong would change what you ask, it's a question. Name tickets as `KEY-123 (title)`, never the bare key.
 
    **Prototypes:** run `tk-prototype` right away when the user asks for prototypes or isn't sure how something should look. When there's no design and the layout is still open, offer it as an option. Choosing a prototype is a numbered question in the round; the approved one becomes the design for layout, behaviour and any detail the user chose, so list those in the summary.
-4. **Answers come terse** ("1. a 2. ok 3. b"). "ok"/"agree" accepts the recommendation. If an answer is unclear or asks to explain, re-explain that point in plainer words with an example before moving on.
+4. **Answers come terse** ("1. a 2. ok 3. b"). "ok"/"agree" accepts the recommendation. If an answer is unclear or asks to explain, re-explain only that point in plainer words with an example before moving on. While any question is unanswered, skipped ones included, the next message asks those again, plus any new ones the answers opened.
 5. Only work blocked outside the user's control (back end not ready, flag missing) becomes a TODO entry, saying what and why. Everything else gets decided now.
-6. **Finish** with a summary: scope, decisions, assumptions, TODOs, and branch name (per `tk-ship-no-merge` naming). The message's last line, on its own with nothing after it (notes, ticket status and skills used go above), is:
+6. **Finish**, only once no question is open, with a summary in this order: what you assumed, what you'll build (scope and decisions), the plan (steps in order), TODOs, and branch name (per `tk-ship-no-merge` naming). The message's last line, on its own with nothing after it (notes, ticket status and skills used go above), is:
 
    **⏸️ Waiting for you: say "go" and I'll start.**
 
