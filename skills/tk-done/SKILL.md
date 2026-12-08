@@ -29,7 +29,7 @@ With a blocker or blocked step left, report and don't deliver.
 
 ## Review loop
 
-From round 2, only blockers (as `tk-review` defines them) keep it going: every extra fix is new code that can add bugs. A round is one `tk-review` run in self-review mode; at most **4 rounds** in total, unless the user sets another limit ("this is the last review" does). Reviews are read-only: no edits while one runs. After fixing, re-run the step 1 checks before the next round.
+From round 2, only blockers (as `tk-review` defines them) keep it going: every extra fix is new code that can add bugs. A round is one `tk-review` run in self-review mode; at most **6 rounds** in total, unless the user sets another limit ("this is the last review" does). Reviews are read-only: no edits while one runs. After fixing, re-run the step 1 checks before the next round.
 
 - **Round 1** covers the whole change set. Fix its blockers and worth-doing items together, then go to round 2. Nothing to fix: done.
 - **Round 2 on** looks for blockers only, in what changed since the last round and the code that could affect. Fix only blockers; list any new worth-doing item in the report, however small the fix (step 3 doesn't apply here). No blockers: done.
