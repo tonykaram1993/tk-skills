@@ -15,7 +15,9 @@ Repo rules win. A repo review skill, checklist or folder READMEs are read and pa
    - **Standards:** repo rules, naming, placement, duplication, leftovers
 
    It also gives the blocker definition from step 4 and asks for each finding's rating and concrete failure. Where that loop looks for blockers only, the brief says so and asks to list, separately, any worth-doing item noticed on the way.
-3. **Verify** each finding in the code or the running app, and drop what doesn't hold. Test the UI the change touches in the browser when possible. Never write to shared or deployed data while doing so.
+
+   It also tells them not to run the test suite, lint or typecheck, which `tk-done` or CI covers: at most a single targeted test, to prove a finding.
+3. **Verify** each finding in the code or the running app, and drop what doesn't hold. Run only the tests that settle a finding, not the full suite. Test the UI the change touches in the browser when possible. Never write to shared or deployed data while doing so.
 4. **Report only:**
    - **Blockers:** must fix before merge (file:line, what breaks, fix). A blocker is confirmed in step 3 and does at least one of these:
      - fails in normal use: a concrete input or state a user will plausibly hit → a wrong result
