@@ -22,7 +22,7 @@ Run `tk-feature` through to the PR (for a bug, `tk-bug`), with these changes to 
 2. **Plan** as `tk-feature` does, answering its rounds yourself. Post the summary with the decision log so far, without the line asking for "go", and start, on a branch that holds only this task: if the current branch or tree carries other work, use a new branch off the latest remote default branch (or the base the task names or builds on) in a separate worktree.
    - **UI with no design:** follow the app's existing screens and log the layout. Run `tk-prototype` only if the task asks for prototypes: build on the recommended one and keep the file with the rest outside the scratch directory, never in the repo.
    - **Bug:** prove the cause as `tk-bug` does, then apply the recommended fix. If you can't prove the cause, it's expected behaviour, or only another team can fix it, change nothing and report that instead of opening a PR.
-3. **Implement, then `tk-done`**, then deliver with `tk-ship-no-merge`. Unlike `tk-done` on its own, deliver with a blocker, a blocked step or a blocked part of the task left too, but as a **draft** PR/MR that opens with what's blocked, broken or untested (no drafts on the host: "Draft:" at the start of the title instead). Keep that true while the PR is open: a new one makes it a draft straight away, each is removed from the description as it clears, and once none is left the PR is marked ready. If a conflict resolution changes behaviour, test that again and retake its screenshots after its review.
+3. **Implement, then `tk-done`**, then deliver with `tk-ship-no-merge`. Unlike `tk-done` on its own, deliver with a blocker, a blocked step or a blocked part of the task left too, but as a **draft** PR/MR that opens with what's blocked, broken or untested (no drafts on the host: "Draft:" at the start of the title instead). Keep that true while the PR is open: a new one makes it a draft straight away, each is removed from the description as it clears, and once none is left the PR is marked ready. If a conflict resolution changes behaviour, test that again in the running app as `tk-done`'s step 2 says, before its review; if it changed something visible, retake its screenshots after the review, before pushing.
 4. **Hand over** (below).
 
 ## Decision log
@@ -50,7 +50,7 @@ For an entry that is blocked or left for the user, replace the options with what
 
 The final message stands on its own:
 
-1. PR link, target branch, CI state, full suite result (CI, local or not run), the ticket's status, and **ready to merge** or **draft** with what blocks it. No PR (the repo forbids agent commits, a safety stop, no host access, nothing to change): say why, where the work is, and give the commit message and PR text if there is work to commit.
+1. PR link, target branch, CI state, full suite result (CI, local, not run or no suite), the ticket's status, and **ready to merge** or **draft** with what blocks it. No PR (the repo forbids agent commits, a safety stop, no host access, nothing to change): say why, where the work is, and give the commit message and PR text if there is work to commit.
 2. The decision log.
 3. The `tk-done` report, with the latest screenshots for visible changes.
 4. How to change something: reply with the number and option ("D3: b").
