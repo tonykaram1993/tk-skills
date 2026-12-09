@@ -19,7 +19,7 @@ Because they are symlinks, edits in this repo take effect immediately. Run it fr
 
 ## Skills
 
-Every skill is user-invoked only: agents never start one on their own (`disable-model-invocation: true` in `SKILL.md` for Claude Code, `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex). Run one with `/tk-<name>` in Claude Code or `$tk-<name>` in Codex. A skill you invoke may still run another as one of its steps, by reading that skill's `SKILL.md`. Review loops (`tk-done`, CI fixes in `tk-ship-no-merge`) follow the rules in `tk-done`: from round 2 only blockers are fixed, the limit is 6 rounds unless you set another, and a blocker still left stops delivery until you decide.
+Every skill is user-invoked only: agents never start one on their own (`disable-model-invocation: true` in `SKILL.md` for Claude Code, `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex). Run one with `/tk-<name>` in Claude Code or `$tk-<name>` in Codex. A skill you invoke may still run another as one of its steps, by reading that skill's `SKILL.md`. Review loops (`tk-done`, CI fixes in `tk-ship-no-merge`) follow the rules in `tk-done`: from round 2 only blockers are fixed, the limit is 6 rounds unless you set another, and a blocker still left stops delivery until you decide. Between rounds only the relevant tests run; the full suite runs once at the end, in CI when it covers the PR, otherwise locally.
 
 Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, with two exceptions that always hold: no AI/tool attribution, and no merging without the user's explicit ask. The no-attribution paragraph is repeated word for word in `tk-merge`, `tk-message`, `tk-review` and `tk-ship-no-merge`; change all copies together.
 
@@ -29,7 +29,7 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, w
 | [`tk-feature`](skills/tk-feature/SKILL.md) | Ticket/spec → numbered decision rounds with recommendations → confirmed plan. Moves the ticket to Dev on "go", Waiting MR when the PR opens and Done when it merges; stops if it's already past Dev. |
 | [`tk-feature-auto`](skills/tk-feature-auto/SKILL.md) | `tk-feature` while you're away: takes the recommended answers, builds, tests, opens the PR (draft if something is blocked) and lists every decision it made for you; moves the ticket to Dev and Waiting MR; never merges. |
 | [`tk-prototype`](skills/tk-prototype/SKILL.md) | UI idea → 5 clickable prototypes (3 asked, 2 suggested) → changes on feedback until one is approved as the design. |
-| [`tk-done`](skills/tk-done/SKILL.md) | Finish gate: checks, real testing, cold review loop, media last, short report. |
+| [`tk-done`](skills/tk-done/SKILL.md) | Finish gate: checks with the relevant tests, real testing, cold review loop, full suite once (CI or local), media last, short report. |
 | [`tk-ship-no-merge`](skills/tk-ship-no-merge/SKILL.md) | Branch, commit, push, PR, green CI; never merges. Commit message + PR text when the repo forbids agent commits. |
 | [`tk-ship-merge`](skills/tk-ship-merge/SKILL.md) | Only on the user's explicit ask: ship, then merge and clean up branch, worktree and thread. |
 | [`tk-review`](skills/tk-review/SKILL.md) | Two-model review of a PR/MR or branch; blockers and worthwhile calls only; posts comment and label; re-review mode. |

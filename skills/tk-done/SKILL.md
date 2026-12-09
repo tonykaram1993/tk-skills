@@ -8,14 +8,16 @@ Repo rules win. Do these in order; don't hand over until all pass (except what t
 
 Other `tk-` skills are user-invoked only and won't load on their own: when this skill runs one, read its `SKILL.md` (in the sibling folder `../<name>/`) and follow it; when it only points to one (naming, style), read just the part referred to; an offer the user accepts counts as running it.
 
-1. **Checks.** Run the repo's typecheck, lint, format and tests (find them in package scripts, Makefile, CI config). Fix what your change broke.
+1. **Checks.** Run the repo's typecheck, lint and format, and the **relevant tests** (below); find the commands in package scripts, Makefile, CI config. Fix what your change broke.
 2. **Test it for real.** Exercise every changed behaviour in the running app: browser for UI, terminal/HTTP for APIs. Start dev servers yourself; ask the user only if you can't (missing env, credentials). If a page needs a login, open it and ask the user to log in. Never write to shared or deployed data unless the user says the database is a disposable local one. For UI built from a design, compare each state with the design and fix differences the spec doesn't overrule (for an approved `tk-prototype` prototype, only layout, behaviour and details the user chose).
 3. **Fix now.** Don't park something you can fix in a TODO. TODO only what is blocked outside your control.
 4. **Cold review.** Read the whole change set (`git diff --merge-base <base>` plus untracked files) as if it were someone else's PR: naming, placement, duplication, leftovers. Fix. Then run the **review loop** below. No changes after its last round, except the undo it allows: anything else that changes code later goes back through the checks and a new review loop on just that change, with its own limit. Never use one to fix what this loop left, unless the user asks.
-5. **Media last.** For visible changes, capture screenshots/video now (`tk-demo`, listing design differences without fixing them), so they show the final code.
-6. **Report**, short:
+5. **Full suite** on the final code, in CI or locally (below).
+6. **Media last.** For visible changes, capture screenshots/video now (`tk-demo`, listing design differences without fixing them), so they show the final code.
+7. **Report**, short:
    - confidence (high/medium/low) and why; regressions checked
    - what you tested and how; what you couldn't test
+   - full suite: passed locally, passed in CI, or left to CI
    - a few real records/URLs the user can check themselves
    - review findings left unfixed, blockers first, and any fix undone
    - open questions and TODOs added
@@ -26,6 +28,13 @@ Then, only if no blocker or blocked step remains:
 - ran because the user asked a question ("did you test it?"): report only.
 
 With a blocker or blocked step left, report and don't deliver.
+
+## Which tests to run
+
+A full pass on this exact code, local or in CI, always counts: don't repeat it.
+
+- **Relevant tests**, in step 1 and after every fix: the test files you changed, plus those covering the changed code and the code that uses it (`vitest related --run <files>`, `jest --findRelatedTests <files>`, or search for what imports them). When you can't tell what a change affects (dependencies, config, shared test setup), run the full suite instead. After a fix, judge by what the fix changed, not the whole change set.
+- **Full suite**, in step 5: leave it to CI only if this run goes on to deliver to a PR/MR you may push, and the CI config shows the tests running on that PR/MR (check its target branch, path filters and draft rules). If CI runs only some of them there, run the rest locally. In every other case (no push allowed, report only, CI skips it), run all of it locally. A failure this change caused is fixed as step 4 says for later changes; one it didn't cause is reported, not fixed. Any code change after the full run, whatever the reason, needs a new one, in CI or locally by the same rule.
 
 ## Review loop
 
