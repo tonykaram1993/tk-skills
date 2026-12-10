@@ -13,7 +13,7 @@ Repo rules win. Read-only: change no code, tickets, specs or designs, and post n
 5. **Check the code** for each case: find where it's built (file:line). Flag it "looks unbuilt" when you can't find it or the code clearly does something else, with a one-line reason and the file:line where the code differs or where you looked. This is a hint from reading the code, not a test result: run nothing for it. Nothing of the feature built yet: skip this step, and say so in the file's header and in the thread.
 6. **Output** the file and summary (below), then ask: "Want me to run them all in the app?", unless nothing of the feature is built. No: done. Yes: **Run**.
 
-For a spec covering several areas, split steps 2 to 5 across parallel sub-agents, on the model you run on (your native sub-agent tool, no model override), one per feature area or screen, usually 2 to 6. If they can't all run at once, queue the rest. A small spec, or no sub-agent tool: do it yourself, one area at a time. Each brief is self-contained: the sources and where they are, its part, the repo path, steps 2 to 5 and the case format, read-only, start no agents. Each returns its requirements (with where each is and the cases covering it), its cases, conflicts, unbuilt flags and anything not testable by hand. Then merge: every spec section, design screen and task must be covered (go back for what isn't), conflicts across areas settled as step 3 says, duplicate cases joined, and cases numbered TC1… once, with every TC reference updated to match.
+For a spec covering several areas, split steps 2 to 5 across parallel sub-agents, on the model you run on (your native sub-agent tool, no model override), one per feature area or screen, usually 2 to 6. If they can't all run at once, queue the rest. A small spec, or no sub-agent tool: do it yourself, one area at a time. Each brief is self-contained: the sources and where they are, its part, the repo path, steps 2 to 5 (step 5 without its last sentence: flag every unbuilt case in its part, never skip the step) and the case format, read-only, start no agents. Each returns its requirements (with where each is and the cases covering it), its cases, conflicts, unbuilt flags and anything not testable by hand. Then merge: every spec section, design screen and task must be covered (go back for what isn't), conflicts across areas settled as step 3 says, duplicate cases joined, and cases numbered TC1… once, with every TC reference updated to match. If every area came back with nothing built, drop the ⚠️ lines and **Looks unbuilt**, as step 5 does.
 
 ## Case format
 
@@ -36,7 +36,7 @@ For a spec covering several areas, split steps 2 to 5 across parallel sub-agents
 
 Write `<feature>-spec-tests.md` to the scratch directory:
 
-1. Title; the branch and commit checked (and "with uncommitted changes" if noted), or that nothing is built yet; the sources read (links or paths) and any that couldn't be opened.
+1. Title; the checkout's full path, branch and commit (and "with uncommitted changes" if noted), and that nothing of the feature is built yet when so; the sources read (links or paths) and any that couldn't be opened.
 2. **Conflicts**: one line each, both sides quoted with where they are, which one the cases follow (or the owner's comment or ticket that settled it, quoted with where it is), and the TC numbers.
 3. **Looks unbuilt**: one line each, TC number, title, reason and file:line.
 4. **Not testable by hand**: one line each, the task or requirement and why.
@@ -46,19 +46,19 @@ Leave out a section that would be empty. In the thread, a few lines: the number 
 
 ## Run
 
-Only when the user says yes. Read-only still holds: fix nothing, even when the cause is obvious.
+Only when the user says yes. Read-only still holds: fix nothing, even when the cause is obvious. At the start of every run, the first included, note the commit, plus "with uncommitted changes" and the date and time the run started when there are any.
 
 - **Data:** never write to shared or deployed data unless the user says the database is a disposable local one. Setting up the test data in Before counts as writing. If any case writes and the user hasn't said, ask once before starting: "<n> cases create or change data. Is the database a disposable local one? If not, I'll skip them." Skip them on no.
 - **Outside the machine:** skip any case that would send something real (email, SMS, push, webhook, a write to a third-party service), unless it goes to a local catcher or sandbox.
-- **App:** start dev servers yourself; ask the user only if you can't (missing env, credentials). If a page needs a login, open it and ask the user to log in.
+- **App:** start dev servers yourself, from the noted path; ask the user only if you can't (missing env, credentials). If the app is already running, use it only when it runs from that path; otherwise leave it running and ask whether to stop it or start yours on another port. If a page needs a login, open it and ask the user to log in.
 
-1. Run every case not skipped above in the running app, including those flagged "looks unbuilt": browser for UI, terminal or HTTP for the rest. Do every step and compare each result with the expected one.
+1. Run every case not skipped above (on a re-run, only those being run) in the running app, including those flagged "looks unbuilt": browser for UI, terminal or HTTP for the rest. Do every step and compare each result with the expected one.
 2. Mark each case in the file, with any detail as a `Result` line right under the title:
    - passed: `- [x] ✅ **TC<n>. …**`; if it was flagged, remove its ⚠️ line and its **Looks unbuilt** entry
    - failed: `- [ ] ❌ **TC<n>. …**`, then `  - Result: step <n>: <what happened instead>. Evidence: <path>`, a screenshot for UI cases or the output or response for the rest, saved to the scratch directory
    - skipped: `- [ ] ⏭ **TC<n>. …**`, then `  - Result: skipped: <why>`
-3. Add a **Results** line under the title, or replace the one there: passed, failed and skipped counts over every case in the file, and the commit tested (with "with uncommitted changes" if any). After a partial re-run, say which cases ran at which commit, e.g. "TC4, TC9 at `<new>`; the rest at `<old>`".
+3. Add a **Results** line under the title, or replace the one there: passed, failed and skipped counts over every case in the file, then which run marked which cases: each case listed once, under the run that last marked it, with what that run noted, e.g. "TC1–TC3, TC5–TC8, TC10–TC12 at `abc123`; TC4, TC9 at `abc123` with uncommitted changes (2026-12-10 14:32)".
 4. Stop the servers you started.
 5. Report in the thread: the counts; each failure with its TC number, title, step, what happened and evidence path; each skipped case with why; the file's full path.
 
-Asked to run them again (after fixes, say): note the commit, and uncommitted changes if any, then clear the marks and Result lines of the cases being run and run them again: every case, or only those the user names.
+Asked to run them again (after fixes, say): clear the marks and Result lines of the cases being run and run them again: every case, or only those the user names.
