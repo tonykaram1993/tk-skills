@@ -1,10 +1,10 @@
 ---
-name: tk-planning
-description: "Break an epic or user story into front-end and back-end tasks with story-point estimates, or total existing estimates. Use for poker planning prep, task creation, 'estimate this epic'. For the status of assigned tasks use tk-tasks."
+name: tk-spec-planning
+description: "Break an epic or user story into front-end and back-end tasks with story-point estimates, or total existing estimates. Use for poker planning prep, task creation, 'estimate this epic'. For the status of assigned tasks use tk-my-tasks."
 disable-model-invocation: true
 ---
 
-Repo rules win. Read-only on the tracker: never create or edit tickets unless asked. For the status of assigned tasks, use `tk-tasks` instead.
+Repo rules win. Read-only on the tracker: never create or edit tickets unless asked. For the status of assigned tasks, use `tk-my-tasks` instead.
 
 Other `tk-` skills are user-invoked only and won't load on their own: when this skill runs one, read its `SKILL.md` (in the sibling folder `../<name>/`) and follow it; when it only points to one (naming, style), read just the part referred to; an offer the user accepts counts as running it.
 

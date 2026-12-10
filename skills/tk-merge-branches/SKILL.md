@@ -1,5 +1,5 @@
 ---
-name: tk-merge
+name: tk-merge-branches
 description: "Merge or rebase branches and resolve conflicts by preserving each side's intent: combine branches into a new one, bring a base into a feature branch, or sync a local branch with its remote. Use for merge conflicts, 'merge X into Y', 'update my branch'."
 disable-model-invocation: true
 ---

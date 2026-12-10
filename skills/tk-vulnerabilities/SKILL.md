@@ -1,5 +1,5 @@
 ---
-name: tk-deps
+name: tk-vulnerabilities
 description: "Update dependencies to their latest versions and remove known vulnerabilities, with breaking changes researched and everything tested. Use for 'update packages', 'fix vulnerabilities', audit work in any package manager. Audit-only requests ('what's outdated', 'any vulnerabilities?') get a report and no changes."
 disable-model-invocation: true
 ---
