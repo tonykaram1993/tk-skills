@@ -1,6 +1,6 @@
 ---
-name: tk-feature
-description: "Turn a ticket, spec or feature request into a confirmed plan through numbered rounds of decisions. Use when the user says grill/grilling, or hands over a ticket link, spec or design for a feature or story to implement. Bug tickets go to tk-bug, epic estimates to tk-planning."
+name: tk-implement
+description: "Turn a ticket, spec or feature request into a confirmed plan through numbered rounds of decisions. Use when the user says grill/grilling, or hands over a ticket link, spec or design for a feature or story to implement. Bug tickets go to tk-bug, epic estimates to tk-spec-planning."
 disable-model-invocation: true
 ---
 

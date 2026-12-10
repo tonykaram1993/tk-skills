@@ -21,13 +21,13 @@ Because they are symlinks, edits in this repo take effect immediately. Run it fr
 
 Every skill is user-invoked only: agents never start one on their own (`disable-model-invocation: true` in `SKILL.md` for Claude Code, `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex). Run one with `/tk-<name>` in Claude Code or `$tk-<name>` in Codex. A skill you invoke may still run another as one of its steps, by reading that skill's `SKILL.md`. Review loops (`tk-done`, CI fixes in `tk-ship-no-merge`) follow the rules in `tk-done`: from round 2 only blockers are fixed, the limit is 6 rounds unless you set another, and a blocker still left stops delivery until you decide. Between rounds only the relevant tests run; the full suite runs once at the end, in CI when it covers the PR, otherwise locally.
 
-Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, with two exceptions that always hold: no AI/tool attribution, and no merging without the user's explicit ask. The no-attribution paragraph is repeated word for word in `tk-merge`, `tk-message`, `tk-review` and `tk-ship-no-merge`; change all copies together.
+Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, with two exceptions that always hold: no AI/tool attribution, and no merging without the user's explicit ask. The no-attribution paragraph is repeated word for word in `tk-merge-branches`, `tk-message`, `tk-review` and `tk-ship-no-merge`; change all copies together.
 
 | Skill | What it does |
 | --- | --- |
 | [`tk-spec-analysis`](skills/tk-spec-analysis/SKILL.md) | Specs + designs, compared with the current app by parallel sub-agents → questions for the PO, designer and back end, with suggested answers → follow-ups until nothing is open. |
-| [`tk-feature`](skills/tk-feature/SKILL.md) | Ticket/spec → prototype rounds until one is approved, when wanted → numbered decision rounds with recommendations → confirmed plan. Moves the ticket to Dev on "go", Waiting MR when the PR opens and Done when it merges; stops if it's already past Dev. |
-| [`tk-feature-auto`](skills/tk-feature-auto/SKILL.md) | `tk-feature` while you're away: takes the recommended answers, builds, tests, opens the PR (draft if something is blocked) and lists every decision it made for you; moves the ticket to Dev and Waiting MR; never merges. |
+| [`tk-implement`](skills/tk-implement/SKILL.md) | Ticket/spec → prototype rounds until one is approved, when wanted → numbered decision rounds with recommendations → confirmed plan. Moves the ticket to Dev on "go", Waiting MR when the PR opens and Done when it merges; stops if it's already past Dev. |
+| [`tk-implement-auto`](skills/tk-implement-auto/SKILL.md) | `tk-implement` while you're away: takes the recommended answers, builds, tests, opens the PR (draft if something is blocked) and lists every decision it made for you; moves the ticket to Dev and Waiting MR; never merges. |
 | [`tk-prototype`](skills/tk-prototype/SKILL.md) | UI idea → 5 clickable prototypes (3 asked, 2 suggested) → changes on feedback until one is approved as the design. |
 | [`tk-done`](skills/tk-done/SKILL.md) | Finish gate: checks with the relevant tests, real testing, cold review loop, full suite once (CI or local), media last, short report. |
 | [`tk-ship-no-merge`](skills/tk-ship-no-merge/SKILL.md) | Branch, commit, push, PR, green CI; never merges. Commit message + PR text when the repo forbids agent commits. |
@@ -35,12 +35,12 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, w
 | [`tk-review`](skills/tk-review/SKILL.md) | Two-model review of a PR/MR or branch; blockers and worthwhile calls only; posts comment and label; re-review mode. |
 | [`tk-bug`](skills/tk-bug/SKILL.md) | Reproduce, prove the root cause across layers, explain plainly, fix on approval with a regression test. |
 | [`tk-message`](skills/tk-message/SKILL.md) | Copy-ready text: PR description, commit message, PO reply, team handoff, fix list, QA steps, agent handoff. |
-| [`tk-merge`](skills/tk-merge/SKILL.md) | Merge/rebase/combine branches, resolving conflicts by intent; table of every resolution. |
-| [`tk-ideas`](skills/tk-ideas/SKILL.md) | Ranked, numbered ideas/risks list; deep dive on a point; spawn a point into a new thread. |
+| [`tk-merge-branches`](skills/tk-merge-branches/SKILL.md) | Merge/rebase/combine branches, resolving conflicts by intent; table of every resolution. |
+| [`tk-codebase-ideas`](skills/tk-codebase-ideas/SKILL.md) | Ranked, numbered ideas/risks list; deep dive on a point; spawn a point into a new thread. |
 | [`tk-agents-md`](skills/tk-agents-md/SKILL.md) | Learn rules from a thread, add a rule, slim AGENTS.md without losing rules, or port it to another repo. |
-| [`tk-planning`](skills/tk-planning/SKILL.md) | Epic → FE/BE task tree with story points and totals; estimate sums. |
-| [`tk-tasks`](skills/tk-tasks/SKILL.md) | My assigned tasks by status with story-point totals, and whether each unstarted task is blocked or ready. |
-| [`tk-deps`](skills/tk-deps/SKILL.md) | Upgrade all dependencies, research breaking changes, test, report vulnerabilities fixed by severity; audit-only report on request. |
+| [`tk-spec-planning`](skills/tk-spec-planning/SKILL.md) | Epic → FE/BE task tree with story points and totals; estimate sums. |
+| [`tk-my-tasks`](skills/tk-my-tasks/SKILL.md) | My assigned tasks by status with story-point totals, and whether each unstarted task is blocked or ready. |
+| [`tk-vulnerabilities`](skills/tk-vulnerabilities/SKILL.md) | Upgrade all dependencies, research breaking changes, test, report vulnerabilities fixed by severity; audit-only report on request. |
 | [`tk-git-cleanup`](skills/tk-git-cleanup/SKILL.md) | Find branches and worktrees that are merged or left behind by closed threads, in this repo or everywhere; delete on approval, never live work. |
 | [`tk-threads`](skills/tk-threads/SKILL.md) | Start T3 threads with self-contained briefs, relay findings, test/fix loop, broadcast rule changes. |
 | [`tk-demo`](skills/tk-demo/SKILL.md) | Before/after screenshots and video of every affected UI state, compared with the design. |
