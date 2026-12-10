@@ -26,6 +26,7 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, w
 | Skill | What it does |
 | --- | --- |
 | [`tk-spec-analysis`](skills/tk-spec-analysis/SKILL.md) | Specs + designs, compared with the current app by parallel sub-agents → questions for the PO, designer and back end, with suggested answers → follow-ups until nothing is open. |
+| [`tk-spec-tests`](skills/tk-spec-tests/SKILL.md) | Spec + designs + tasks → manual test checklist covering everything they ask for, with conflicts and cases that look unbuilt flagged → runs them all in the app on request, marking pass/fail. |
 | [`tk-implement`](skills/tk-implement/SKILL.md) | Ticket/spec → prototype rounds until one is approved, when wanted → numbered decision rounds with recommendations → confirmed plan. Moves the ticket to Dev on "go", Waiting MR when the PR opens and Done when it merges; stops if it's already past Dev. |
 | [`tk-implement-auto`](skills/tk-implement-auto/SKILL.md) | `tk-implement` while you're away: takes the recommended answers, builds, tests, opens the PR (draft if something is blocked) and lists every decision it made for you; moves the ticket to Dev and Waiting MR; never merges. |
 | [`tk-prototype`](skills/tk-prototype/SKILL.md) | UI idea → 5 clickable prototypes (3 asked, 2 suggested) → changes on feedback until one is approved as the design. |
