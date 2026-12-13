@@ -21,7 +21,7 @@ Because they are symlinks, edits in this repo take effect immediately. Run it fr
 
 Every skill is user-invoked only: agents never start one on their own (`disable-model-invocation: true` in `SKILL.md` for Claude Code, `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex). Run one with `/tk-<name>` in Claude Code or `$tk-<name>` in Codex. A skill you invoke may still run another as one of its steps, by reading that skill's `SKILL.md`. Review loops (`tk-done`, CI fixes in `tk-ship-no-merge`) follow the rules in `tk-done`: from round 2 only blockers are fixed, the limit is 6 rounds unless you set another, and a blocker still left stops delivery until you decide. Between rounds only the relevant tests run; the full suite runs once at the end, in CI when it covers the PR, otherwise locally.
 
-Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, with two exceptions that always hold: no AI/tool attribution, and no merging without the user's explicit ask. The no-attribution paragraph is repeated word for word in `tk-merge-branches`, `tk-message`, `tk-review` and `tk-ship-no-merge`; change all copies together.
+Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, with three exceptions that always hold: no AI/tool attribution, no merging without the user's explicit ask, and work that changes code always finishes through `tk-done`, then `tk-ship-no-merge` or `tk-ship-merge` (repo rules change how their steps run, never whether they run). The no-attribution paragraph is repeated word for word in `tk-merge-branches`, `tk-message`, `tk-review` and `tk-ship-no-merge`; change all copies together.
 
 | Skill | What it does |
 | --- | --- |
@@ -34,7 +34,7 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, w
 | [`tk-ship-no-merge`](skills/tk-ship-no-merge/SKILL.md) | Branch, commit, push, PR, green CI; never merges. Commit message + PR text when the repo forbids agent commits. |
 | [`tk-ship-merge`](skills/tk-ship-merge/SKILL.md) | Only on the user's explicit ask: ship, then merge and clean up branch, worktree and thread. |
 | [`tk-review`](skills/tk-review/SKILL.md) | Two-model review of a PR/MR or branch; blockers and worthwhile calls only; posts comment and label; re-review mode. |
-| [`tk-bug`](skills/tk-bug/SKILL.md) | Reproduce, prove the root cause across layers, explain plainly, fix on approval with a regression test. |
+| [`tk-bug`](skills/tk-bug/SKILL.md) | Reproduce, prove the root cause across layers, explain plainly, fix on approval with a regression test; a fix that is really a redesign goes through `tk-implement`. |
 | [`tk-message`](skills/tk-message/SKILL.md) | Copy-ready text: PR description, commit message, PO reply, team handoff, fix list, QA steps, agent handoff. |
 | [`tk-merge-branches`](skills/tk-merge-branches/SKILL.md) | Merge/rebase/combine branches, resolving conflicts by intent; table of every resolution. |
 | [`tk-codebase-ideas`](skills/tk-codebase-ideas/SKILL.md) | Ranked, numbered ideas/risks list; deep dive on a point; spawn a point into a new thread. |
