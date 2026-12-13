@@ -8,7 +8,7 @@ Repo rules win.
 
 Other `tk-` skills are user-invoked only and won't load on their own: when this skill runs one, read its `SKILL.md` (in the sibling folder `../<name>/`) and follow it; when it only points to one (naming, style), read just the part referred to; an offer the user accepts counts as running it.
 
-1. **Read everything first**, starting with the ticket's status, which may mean stopping (**Ticket status** below): the ticket, its linked tickets, subtasks and comments, the spec, the design (Figma), and the code it touches. If a page needs a login, open it in the browser, ask the user to log in, then continue. Spec beats design; the design still supplies values the spec leaves out.
+1. **Read everything first**, starting with the ticket's status, which may mean stopping (**Ticket status** below): the ticket, its linked tickets, subtasks and comments, the spec, the design (Figma), the code it touches, and any notes earlier threads saved in project memory on the same feature, dropped ideas included (`tk-drop`): start from what they found, and re-check only what the plan depends on and could have changed since the note's date. If a page needs a login, open it in the browser, ask the user to log in, then continue. Spec beats design; the design still supplies values the spec leaves out.
 2. **Facts are yours, decisions are the user's.** Look up anything the code, tickets or tools can answer. Ask only what needs a decision.
 3. **Ask in rounds.** A round holds every question that doesn't depend on an unanswered one. Number questions across rounds (round 2 continues at the next number):
 
