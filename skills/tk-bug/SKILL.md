@@ -14,7 +14,7 @@ Other `tk-` skills are user-invoked only and won't load on their own: when this 
 4. **Small fix or redesign?** Judge by the fix you'd recommend. It stays here when it keeps the design and behaviour as they were meant to be, even if it adds a guard, a message or a swap to a component the app already has. It goes through `tk-implement` when it is really a new design or new behaviour: new or rebuilt UI (such as a custom control in place of a native one), a new flow, or anything that needs a decision on how it should look or work. That holds even if it also removes the cause and the user already asked for the fix. If only another team can make it, report as step 5 says instead. For a redesign, reply with:
    - the cause in one paragraph, with file:line
    - one line: "This fix is a new design (<what>), so it goes through `tk-implement`.", adding, if a smaller fix only eases it, "A smaller fix, <what>, only eases it: say so to take it instead."
-   - then `tk-implement`'s first message (for UI, `tk-prototype`'s first round). If the user only asked why, end the line with "Say "plan it" to start." and stop there.
+   - then `tk-implement`'s first message: for UI with no agreed design, its line on why and `tk-prototype`'s first round (its step 3). If the user only asked why, end the handover line with "Say "plan it" to start." and stop there.
 
    From there `tk-implement` runs in full: rounds, plan, waiting for "go". Picking the smaller fix, at any point before that "go", brings the work back here: fix it as step 6 says. If a fix in progress turns out to be a redesign, or the user picks one from step 5's options, undo your own changes for the fix (only those, never anyone else's) and hand over the same way.
 5. **Report**, short and plain:
