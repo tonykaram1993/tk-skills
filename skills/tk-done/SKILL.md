@@ -4,7 +4,7 @@ description: "Finish gate before saying a change is done: checks, real testing, 
 disable-model-invocation: true
 ---
 
-Repo rules win on how each step runs (commands, extra checks, a stricter review; an action they forbid goes to CI, or to the user, and then that step is blocked until the user does it), never on whether it runs: they don't drop a step, replace this skill or replace the delivery after it. Do these in order; don't hand over until all pass (except what the review loop below leaves for the report). Mark each step that can't run, with the reason, in the report: **not applicable** when it doesn't apply to this repo or change (no app, no tests); **blocked** when it applies but couldn't run (app won't start, no reviewer at all). One reviewer missing while the other ran is not blocked.
+Repo rules win on how each step runs (commands, extra checks, a stricter review; an action they forbid goes to CI when CI will run it on this work (judged as **Full suite** below says); otherwise it goes to the user, and that step is blocked until they do it), never on whether it runs: they don't drop a step, replace this skill or replace the delivery after it. Do these in order; don't hand over until all pass (except what the review loop below leaves for the report). Mark each step that can't run, with the reason, in the report: **not applicable** when it doesn't apply to this repo or change (no app, no tests); **blocked** when it applies but couldn't run (app won't start, no reviewer at all). One reviewer missing while the other ran is not blocked.
 
 Other `tk-` skills are user-invoked only and won't load on their own: when this skill runs one, read its `SKILL.md` (in the sibling folder `../<name>/`) and follow it; when it only points to one (naming, style), read just the part referred to; an offer the user accepts counts as running it.
 
@@ -16,7 +16,7 @@ Other `tk-` skills are user-invoked only and won't load on their own: when this 
 6. **Media last.** For visible changes, capture screenshots/video now (`tk-demo`, listing design differences without fixing them), so they show the final code.
 7. **Report**, short:
    - confidence (high/medium/low) and why; regressions checked
-   - what you tested and how; what you couldn't test
+   - what you tested and how; what you couldn't test or left to CI
    - full suite: passed locally, passed in CI, or left to CI
    - a few real records/URLs the user can check themselves
    - review findings left unfixed, blockers first, and any fix undone
@@ -27,7 +27,7 @@ Then, only if no blocker or blocked step remains:
 - ran for an implementation or fix the user asked for: deliver with `tk-ship-no-merge`, or `tk-ship-merge` only if the user explicitly asked to merge, never with the repo's own commit and PR steps instead;
 - ran because the user asked a question ("did you test it?"): report only.
 
-With a blocker or blocked step left, report and don't deliver until the user decides: a blocker as the review loop says, a blocked step by unblocking it or saying to deliver without it. Saying to deliver without it is the user's call about that step, after being told what it leaves untested; a general "merge" or "ship it" isn't enough. It then no longer counts as left, for this work while the reason stays the same, but stays in the report.
+With a blocker or blocked step left, report and don't deliver until the user decides: a blocker as the review loop says, a blocked step by unblocking it or saying to deliver without it. Saying to deliver without it is the user's call about that step, after being told what it leaves undone (untested, unchecked or unreviewed); a general "merge" or "ship it" isn't enough. It then no longer counts as left, for this work while the reason stays the same, but stays in the report.
 
 ## Which tests to run
 
