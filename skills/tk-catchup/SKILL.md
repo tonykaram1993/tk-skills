@@ -15,6 +15,7 @@ Other `tk-` skills are user-invoked only and won't load on their own: when this 
 2. **Fetch, then find the base.**
    - **Its own remote branch** moved on (a reviewer or another thread pushed): fast-forward to it. If both sides have new commits, report them and skip step 4.
    - **The base:** the PR/MR's target; else the base the thread records (the brief, the command that made the branch, the reflog's "Created from"); else the default branch, unless another branch shares commits with this one that the default branch lacks. Never count this branch's own remote copy, or a branch whose merge-base with this one is one of this branch's own commits (a branch made from it, or one that merged it). Still unsure: ask.
+   - **With a remote**, the base is always its remote copy (`<remote>/<base>`), never the local branch, in steps 3 and 4 alike.
    - **Parent since merged:** the base becomes the branch it merged into; offer to retarget the PR/MR, never do it unasked. Never change the parent branch.
    - **No update at all** (report how far behind it is, and skip step 4) on the default, a release or a long-lived branch, on a detached HEAD, or with no branch of its own. No remote: use the local base, and never push.
 3. **Is it still needed?** Before updating, compare what the thread set out to do with what the base gained since the merge-base: its commits on the files this branch touches and any mentioning the ticket key (`git log <merge-base>..<base> -- <files>`, `--grep`), the PRs/MRs behind them, the code as it is now, the ticket's status, and any newer design that replaced or removed that code. Verdict:
@@ -23,9 +24,10 @@ Other `tk-` skills are user-invoked only and won't load on their own: when this 
    - **done elsewhere / no longer needed:** show the evidence (commits or PRs/MRs with dates, ticket status, the code that replaced it), skip step 4 and offer `tk-drop`. The user decides.
 
    A PR/MR closed without merging: say so and ask before step 4.
-4. **Update the branch** by merging the base in with `tk-merge-branches`; never rebase or force-push. With uncommitted changes in the worktree, list them and skip the update until the user decides what to do with them. Push only when all of these hold; otherwise keep it local and say which failed:
+4. **Update the branch** by merging the base in with `tk-resolve-conflicts`; never rebase or force-push. With uncommitted changes in the worktree, list them and skip the update until the user decides what to do with them. Push only when all of these hold; otherwise keep it local and say which failed:
    - the branch is already on the remote, and nothing was unpushed before this merge;
    - the merge had no conflicts, and its checks passed with no change from you (a conflict you resolved, or code you changed to make the checks pass, waits for `tk-done`'s review);
+   - the PR/MR, if any, already targets the base merged in (with a retarget pending, keep it local until the user accepts it and it's done);
    - no blocker is open on this work, and no step `tk-done` left blocked is waiting for the user's decision.
 
    If the repo forbids agent commits, the merge stays uncommitted and nothing is pushed; any other work waits until the user commits it. Then read what the merge brought in that touches this work: changed APIs or types, moved or renamed code, new rules, the same fix made on both sides, dependency changes.
