@@ -4,7 +4,7 @@ description: "Ship and merge: everything tk-ship-no-merge does, then merge the P
 disable-model-invocation: true
 ---
 
-Repo rules win, except that merging is the user's call. Run this only when the user invoked it, or when a chain the user started (a skill they invoked, one it ran, or a thread whose `tk-threads` brief says the user asked to merge) reaches it and the user explicitly asked to merge this work ("merge main into my branch" is `tk-merge-branches`); never on your own initiative or because repo rules allow it. If the repo forbids agents committing, don't merge; say so.
+Repo rules win, except that merging is the user's call. Run this only when the user invoked it, or when a chain the user started (a skill they invoked, one it ran, or a thread whose `tk-threads` brief says the user asked to merge) reaches it and the user explicitly asked to merge this work ("merge main into my branch" is `tk-resolve-conflicts`); never on your own initiative or because repo rules allow it. If the repo forbids agents committing, don't merge; say so.
 
 Other `tk-` skills are user-invoked only and won't load on their own: when this skill runs one, read its `SKILL.md` (in the sibling folder `../<name>/`) and follow it; when it only points to one (naming, style), read just the part referred to; an offer the user accepts counts as running it.
 
