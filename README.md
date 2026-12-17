@@ -33,6 +33,7 @@ Each skill defers to the repo's own AGENTS.md / CLAUDE.md where they disagree, w
 | [`tk-done`](skills/tk-done/SKILL.md) | Finish gate: checks with the relevant tests, real testing, cold review loop, full suite once (CI or local), media last, short report. |
 | [`tk-ship-no-merge`](skills/tk-ship-no-merge/SKILL.md) | Branch, commit, push, PR, green CI; never merges. Commit message + PR text when the repo forbids agent commits. |
 | [`tk-ship-merge`](skills/tk-ship-merge/SKILL.md) | Only on the user's explicit ask: ship, then merge and clean up everything the thread made (its branches, including T3's starter branch, its worktrees, including temporary ones) and settle it. |
+| [`tk-catchup`](skills/tk-catchup/SKILL.md) | Back on an old thread: why and when it was opened, what was decided, where it left off, whether it's still needed or already done elsewhere; merges the latest base in (pushes only a clean merge) and says what that changed. |
 | [`tk-drop`](skills/tk-drop/SKILL.md) | End a thread without a merge: save a note of what it learned in project memory, remove its branches and worktrees (asking before anything would be lost), settle it. |
 | [`tk-review`](skills/tk-review/SKILL.md) | Two-model review of a PR/MR or branch; blockers and worthwhile calls only; posts comment and label; re-review mode. |
 | [`tk-bug`](skills/tk-bug/SKILL.md) | Reproduce, prove the root cause across layers, explain plainly, fix on approval with a regression test; a fix that is really a redesign goes through `tk-implement`. |
