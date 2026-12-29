@@ -22,4 +22,4 @@ Reply with each thread's link.
 
 **Broadcast.** When agent rules change, land the change on its own (its own commit, or its own PR when the current branch is unrelated work), then send every running thread in the project the new rule text itself, since threads in other worktrees still have the old file, and tell them to follow it and continue.
 
-**Settle** a thread once its work is merged or dropped and its branch and worktree are cleaned up.
+**Settle** a thread once its work is merged or dropped and its branch is cleaned up.
